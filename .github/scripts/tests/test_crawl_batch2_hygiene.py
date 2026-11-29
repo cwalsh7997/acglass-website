@@ -944,7 +944,7 @@ class CityCanonicalTests(unittest.TestCase):
         for rel in pages:
             html = read(rel)
             url = f"{BASE}{url_for(REPO_ROOT / rel)}"
-            self.assertIn("noindex", robots(html), rel)
+            self.assertEqual(robots(html), "noindex,follow", rel)
             self.assertEqual(canonical(html), f"{BASE}/services.html", rel)
             self.assertIn('http-equiv="refresh"', html, rel)
             self.assertNotIn(url, locs, rel)
