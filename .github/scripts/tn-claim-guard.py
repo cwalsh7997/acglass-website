@@ -72,9 +72,9 @@ REFERENCE_GROUP_MEMBERSHIP_SHA256 = {
     "mixed_claim_review":
         "875c20e4a22f237694248ad5101fada3ebd82d263f695f643435bd73e59d8798",
     "biography_only":
-        "1396c9a5461e769dc85380836baca15d26122a2573beaad46d8d69b3bbf84b3e",
+        "e7ad57bd7bda2eaab05c22ccb53a8cf866ba0a1afaa19a46e32dd7312cffc326",
     "technical_or_market_review":
-        "5accf62a0a8a0ce6c16ea6338bb9f4fec6b914a4844f53627caa4a68702a98af",
+        "d1aa795e80fd3b2eca25ae37b60bd039ae14623e5b7f9252e13f276e7e60ba59",
     "license_disclaimer_link_review":
         "405732c30e3647e2d39c05334363acfe5f9e7ccc42e87b282392549b340a52c3",
     "source_controlled_project_claim":
@@ -85,7 +85,7 @@ REFERENCE_GROUP_MEMBERSHIP_SHA256 = {
 
 EXCLUDED_FRAGMENT_SURFACE_SHA256 = {
     "services-schema-block.html":
-        "3fdbda0d8632387c1e51dd2f0de1a3e3a8066760194c84bf8907da16600a3998",
+        "0692013e8b4391528fa97e65321f5909ccf42fe3e64949ebcceb445fc6afb554",
 }
 
 TN_CONTENT_TOKEN = re.compile(

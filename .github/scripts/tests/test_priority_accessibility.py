@@ -57,6 +57,10 @@ LANDMARK_ONLY_PAGES = (
 # (new header, menu and footer; css/acg-arch-chrome.css + js/acg-arch-chrome.js). Verified
 # byte-identical outside the replaced header/footer and the two include tags; jsonld unchanged.
 # 2026-11-22: rebaselined for the site-wide ownership wording update. Only the changed digests were replaced; counts and all other fragments are unchanged.
+# visible fingerprints rebaselined on the 2026-11-29 trust audit (Connor, ~/acg/seo-audit-2026-11-29/AUDIT.md): the footer
+# "Not affiliated with AGC Inc or ACG Glass & Metals" line now appears on About and Contact only,
+# and the "Luxury Residential" / "Post-Hurricane Rebuilds" market pills were removed (commercial-only, no service work).
+# head, jsonld, scripts and hrefs are unchanged (checked before rebaselining).
 LANDMARK_ONLY_FINGERPRINTS = {
     "impact-windows-doors.html": {
         # head rebaselined 2026-10-01 (interior redesign): legacy stylesheet links and <style>
@@ -84,7 +88,7 @@ LANDMARK_ONLY_FINGERPRINTS = {
         # visible rebaselined 2026-10-21 with the #380 hurricane-glass section and Haines City wording.
         # visible rebaselined 2026-10-26: H2 "Authorized on the impact windows & doors"
         # became "Installed on the ...". head, jsonld, scripts, and hrefs unchanged.
-        "visible": "d81d3359c5ab63bed0f71a175bb071b0541bce032845b804c4c14f8be8ebc17f",
+        "visible": "c358618d0c531db99fbea911ad6a3fd194bc550e12431d293d37834d2cce177c",
     },
     "multi-slide-bifold-doors.html": {
         # Rebaselined 2026-08-27 (second pass, first-party authorization sweep):
@@ -115,7 +119,7 @@ LANDMARK_ONLY_FINGERPRINTS = {
         "hrefs": "e02519b9936714570fadfb9b84add04dcdd1050c26307c8614e080e027c90408",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
-        "visible": "e91c491d625f5f48b9128aed5042199391bf22d261fe7bb2488ee21ff7d69336",
+        "visible": "d7a2f2e4b87cf6e7802574e411433f99cd62aa73eb473d0a1ce1d9b1e36ec989",
     },
     "privacy-policy.html": {
         # head rebaselined 2026-10-01 (interior redesign): legacy stylesheet links and <style>
@@ -131,7 +135,7 @@ LANDMARK_ONLY_FINGERPRINTS = {
         "hrefs": "066d237b8d2b17c1c455b0cdc11889a7d8d23535f38c2f806fbeffd7f939b52a",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
-        "visible": "795456e87e4ba074a5f0850b003699de88dfee8f675e1253aa3fa981bd43ff57",
+        "visible": "84b1687fb9b7836fa0c784d7941ddcf47a2b5058319b317ec385b6ced4308131",
     },
     "terms-of-use.html": {
         # head rebaselined 2026-10-01 (interior redesign): legacy stylesheet links and <style>
@@ -147,7 +151,7 @@ LANDMARK_ONLY_FINGERPRINTS = {
         "hrefs": "066d237b8d2b17c1c455b0cdc11889a7d8d23535f38c2f806fbeffd7f939b52a",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
-        "visible": "4395fad0c4d574413f86f860d17d594188e1d2d718692058b0d1e6cd82af1da8",
+        "visible": "f9c05121d73ab699b2d198cada1ec64522ba4dd64a4def76d011f20474867f8c",
     },
 }
 

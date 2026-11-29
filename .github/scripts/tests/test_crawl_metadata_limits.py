@@ -28,7 +28,6 @@ checker = _load_checker()
 
 class HeldDescriptionTests(unittest.TestCase):
     REPAIRED_DESCRIPTIONS = {
-        "acg-vs-permasteelisa.html": "Compare ACG and Permasteelisa for commercial glazing and facade work. See where each contractor fits by project type, delivery model, and scope.",
         "lantana/all-glass-entrances/index.html": "All-glass entrance installation in Lantana, Florida, including glass, hardware, operator coordination, and the bid information ACG needs.",
         "euro-wall-folding-door-installer-miami/index.html": "Euro-Wall folding door installation for Miami commercial projects, with system scope, building applications, and the information ACG needs to bid.",
         "medical-office-glazier-fort-lauderdale/index.html": "Medical office glazing in Fort Lauderdale, Florida, with project scope, coordination points, code context, and the information ACG needs to bid.",
@@ -106,25 +105,9 @@ class HeldDescriptionTests(unittest.TestCase):
                 self.assertIsNotNone(match)
                 self.assertEqual(description, match.group(1))
 
-    def test_comparison_description_matches_twitter_and_webpage_schema(self):
-        source = (REPO_ROOT / "acg-vs-permasteelisa.html").read_text(
-            encoding="utf-8"
-        )
-        description = self.REPAIRED_DESCRIPTIONS["acg-vs-permasteelisa.html"]
-        self.assertIn(
-            f'<meta name="twitter:description" content="{description}">', source
-        )
-        blocks = re.findall(
-            r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
-            source,
-            re.I | re.S,
-        )
-        webpage_descriptions = []
-        for block in blocks:
-            data = json.loads(block)
-            if isinstance(data, dict) and data.get("@type") == "WebPage":
-                webpage_descriptions.append(data.get("description"))
-        self.assertEqual([description], webpage_descriptions)
+    # 2026-11-29 trust audit (Connor, ~/acg/seo-audit-2026-11-29/AUDIT.md): test_comparison_description_matches_twitter_and_webpage_schema
+    # was removed with its subject. acg-vs-permasteelisa.html is now a redirect
+    # stub (Connor removed every self-ranking and competitor comparison page).
 
     def test_independent_service_descriptions_remain_exact(self):
         import hashlib

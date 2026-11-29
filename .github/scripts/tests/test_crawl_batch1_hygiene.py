@@ -83,7 +83,8 @@ class ApexSitemapAdvertisingTests(unittest.TestCase):
         # 2026-10-20: -24 thin pages in this fixture (6 counties left via sitemap-cities.xml).
         # 2026-10-21: -1 best-storefront-contractor-florida.html soft-merge.
         # 2026-10-26: -4 of this fixture (Solarban, PVB/SGP, aluminum extrusion, Gulfside Twelve).
-        self.assertGreaterEqual(len(fixture_locs), 310)
+        # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): -20 of this fixture (removed residential, self-ranking, EFCO and service pages).
+        self.assertGreaterEqual(len(fixture_locs), 290)
 
 
 class RetiredSitemapUrlTests(unittest.TestCase):
@@ -226,7 +227,8 @@ class AiCitationHygieneTests(unittest.TestCase):
         # 2026-10-21: +1 Division 08 glazing guide, now self-canonical (691 before).
         # 2026-10-26: -8 thin/duplicate soft-merge (693 before).
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
-        self.assertEqual(len(locs), 681)
+        # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
+        self.assertEqual(len(locs), 645)
         cited = []
         for rel in ("llms.txt", "llms-full.txt"):
             cited.extend(re.findall(r"https://acglass.com(/[^)\s]+)", _read(rel)))
@@ -280,12 +282,8 @@ class AiCitationHygieneTests(unittest.TestCase):
             ],
             "Lakewood Ranch, FL",
         )
-        self.assertEqual(
-            next(row for row in data["published_projects"] if row["name"] == "Rome Collective")[
-                "location"
-            ],
-            "Florida",
-        )
+        # 2026-11-29 trust audit (Connor, ~/acg/seo-audit-2026-11-29/AUDIT.md): Rome Collective was removed from the published projects.
+        self.assertNotIn("Rome Collective", [row["name"] for row in data["published_projects"]])
         for url in pages:
             path = url.split("https://acglass.com", 1)[1]
             if path.endswith("/"):
