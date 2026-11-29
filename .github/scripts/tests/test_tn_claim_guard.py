@@ -204,11 +204,13 @@ class ReferenceInventoryTests(unittest.TestCase):
         self.assertEqual(
             stats,
             {
-                "document_sources": 138,
+                # 2026-11-29 trust audit (Connor, ~/acg/seo-audit-2026-11-29/AUDIT.md): 138 to 136. blog/736-lagoon-dr-glazing.html became a
+                # redirect stub and drafts/ left the public site.
+                "document_sources": 136,
                 "path_or_title_discovery": 75,
-                "outside_discovery": 63,
+                "outside_discovery": 61,
                 "known_edge_301_sources": 4,
-                "document_sources_excluding_recorded_edge_sources": 134,
+                "document_sources_excluding_recorded_edge_sources": 132,
                 "excluded_non_page_fragments": 1,
             },
         )
@@ -221,8 +223,8 @@ class ReferenceInventoryTests(unittest.TestCase):
                 "path_or_title_discovery": 75,
                 "stale_operating_claim_hold": 12,
                 "mixed_claim_review": 1,
-                "biography_only": 36,
-                "technical_or_market_review": 9,
+                "biography_only": 35,
+                "technical_or_market_review": 8,
                 "license_disclaimer_link_review": 2,
                 "source_controlled_project_claim": 1,
                 "outside_edge_redirect_source": 2,

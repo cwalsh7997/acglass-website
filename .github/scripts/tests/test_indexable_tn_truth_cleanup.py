@@ -38,13 +38,11 @@ TARGETS = {
     },
 }
 
-SCHEMA_ONLY_TARGETS = {
-    "acg-vs-harmon.html",
-    "acg-vs-permasteelisa.html",
-}
+# 2026-11-29 trust audit (Connor, ~/acg/seo-audit-2026-11-29/AUDIT.md): the acg-vs-* comparison pages are now redirect stubs
+# (Connor removed every self-ranking and competitor page), so they leave every set below.
+SCHEMA_ONLY_TARGETS: set[str] = set()
 
 ADDITIONAL_VISIBLE_TARGETS = {
-    "acg-vs-giroux-glass.html",
     "glazing-subcontractor-vs-general-contractor.html",
     "restaurant-glazing-contractor.html",
 }
@@ -77,18 +75,6 @@ PROTECTED_LINE_MARKERS = re.compile(
 # ("a Woman-owned · Rielly Walsh, CEO and 51% majority owner, ... sub") now reads "a woman-owned ... sub".
 # 2026-11-22: rebaselined for the site-wide ownership wording update. Only the changed digests were replaced; counts and all other fragments are unchanged.
 PROTECTED_LINE_DIGESTS = {
-    "acg-vs-giroux-glass.html": (
-        16,
-        "c2cbb04f64f5a8bc5720e0f3a6f4bf49d62ac758ee4b4118c44ddad2234bf9bb",
-    ),
-    "acg-vs-harmon.html": (
-        16,
-        "d5f82f3e4014d3da3c44d82010486fdec8b75ea9341f27ef840b66489917f8e9",
-    ),
-    "acg-vs-permasteelisa.html": (
-        12,
-        "17b07a2736d3bc1560f0a8d7d439a450655c694c929606a9e33d3fd534e5a4cc",
-    ),
     "glazing-subcontractor-vs-general-contractor.html": (
         7,
         "0b5ffda4bc2c260db12f2e933c7a061c04464ff05104824ad09405521974335f",
@@ -194,9 +180,6 @@ class IndexableTennesseeTruthCleanupTests(unittest.TestCase):
 
     def test_additional_indexable_pages_remove_stale_operating_claims(self):
         expected = {
-            "acg-vs-giroux-glass.html",
-            "acg-vs-harmon.html",
-            "acg-vs-permasteelisa.html",
             "glazing-subcontractor-vs-general-contractor.html",
             "restaurant-glazing-contractor.html",
             "security-window-film-retrofit.html",
@@ -230,7 +213,7 @@ class IndexableTennesseeTruthCleanupTests(unittest.TestCase):
                 self.assertEqual(protected_line_digest(source), expected)
 
     def test_protected_line_contract_fails_on_mutation(self):
-        rel = "acg-vs-giroux-glass.html"
+        rel = "glazing-subcontractor-vs-general-contractor.html"
         source = (ROOT / rel).read_text(encoding="utf-8")
         changed = source.replace("Rielly Walsh", "Changed protected name", 1)
         self.assertNotEqual(
@@ -238,32 +221,15 @@ class IndexableTennesseeTruthCleanupTests(unittest.TestCase):
             PROTECTED_LINE_DIGESTS[rel],
         )
 
-    def test_competitor_page_area_served_is_florida_only(self):
-        for rel in (
-            "acg-vs-giroux-glass.html",
-            "acg-vs-harmon.html",
-            "acg-vs-permasteelisa.html",
-        ):
-            with self.subTest(rel=rel):
-                source = (ROOT / rel).read_text(encoding="utf-8")
-                org = next(
-                    node
-                    for node in jsonld_nodes(source)
-                    if node.get("@id") == "https://acglass.com/#organization"
-                )
-                self.assertEqual(org.get("areaServed"), ["Florida"])
+    # 2026-11-29 trust audit (Connor, ~/acg/seo-audit-2026-11-29/AUDIT.md): test_competitor_page_area_served_is_florida_only was
+    # removed with its three subject pages (now redirect stubs).
 
     def test_visible_corrections_remain_exact(self):
-        giroux = (ROOT / "acg-vs-giroux-glass.html").read_text(encoding="utf-8")
         comparison = (
             ROOT / "glazing-subcontractor-vs-general-contractor.html"
         ).read_text(encoding="utf-8")
         restaurant = (ROOT / "restaurant-glazing-contractor.html").read_text(
             encoding="utf-8"
-        )
-        self.assertIn(
-            "Your project is in Florida, where ACG holds Florida CGC #1531993.",
-            giroux,
         )
         self.assertIn(
             "ACG operates in Florida statewide. Sub availability expands with "

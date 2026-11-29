@@ -44,9 +44,6 @@ RESTORED = {
     "how-to-hire-commercial-glazing-contractor-florida.html": (
         "How to Hire a Commercial Glazing Contractor in Florida | ACG"
     ),
-    "blog/budget-commercial-glass-replacement-florida.html": (
-        "How to Budget for Commercial Glass Replacement in Florida"
-    ),
     "blog/how-to-choose-glass-options-storefront.html": (
         "How Do I Choose Between Glass Options for My Storefront?"
     ),
@@ -71,18 +68,12 @@ RESTORED = {
     "blog/commercial-skylights-glass-ceilings-florida.html": (
         "Commercial Skylights and Glass Ceilings in Florida"
     ),
-    "florida-commercial-glaziers-compared/index.html": (
-        "Florida Commercial Glaziers Compared - How to Evaluate"
-    ),
     "storefront-systems-comparison.html": (
         "Commercial Storefront Systems Comparison | ACG"
     ),
     "acg-glass.html": "ACG Glass - American Commercial Glass",
     "florida-commercial-glazing-report-2026.html": (
         "State of Florida Commercial Glazing 2026"
-    ),
-    "best-glazing-subcontractor-florida.html": (
-        "Florida Commercial Glazing Subcontractor | ACG"
     ),
     "best-storefront-contractor-florida.html": (
         "Florida Commercial Storefront Contractor | ACG"
@@ -98,9 +89,6 @@ RESTORED = {
     ),
     "storefront-cost-per-square-foot-florida.html": (
         "Commercial Storefront Cost Per Square Foot Florida | ACG"
-    ),
-    "storefront-water-intrusion-repair.html": (
-        "Commercial Storefront Water Intrusion Repair | ACG"
     ),
 }
 

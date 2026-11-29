@@ -192,22 +192,6 @@
     "url": "tomoka-town-center.html"
   },
   {
-    "name": "736 Lagoon Drive",
-    "type": "Residential",
-    "city": "West Palm Beach",
-    "lat": 26.7189,
-    "lng": -80.0531,
-    "url": "736-lagoon-dr.html"
-  },
-  {
-    "name": "1172 S Harbor",
-    "type": "Residential",
-    "city": "West Palm Beach",
-    "lat": 26.713,
-    "lng": -80.051,
-    "url": "1172-s-harbor.html"
-  },
-  {
     "name": "Shoppes at Westlake Point",
     "type": "Retail",
     "city": "Westlake",
@@ -302,14 +286,6 @@
     "lat": 27.6386,
     "lng": -80.3922,
     "url": "sroa-vero-beach.html"
-  },
-  {
-    "name": "Rome Collective",
-    "type": "Retail",
-    "city": "Port St. Lucie",
-    "lat": 27.273,
-    "lng": -80.3501,
-    "url": "rome-collective.html"
   },
   {
     "name": "Hulett Environmental",

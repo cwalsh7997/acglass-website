@@ -22,11 +22,9 @@ STOREFRONT_PAGES = (
     "storefront-hardware-commercial.html",
     "storefront-installation-mistakes.html",
     "storefront-installation-timeline.html",
-    "storefront-maintenance-commercial.html",
     "storefront-replacement-commercial-florida.html",
     "storefront-rough-opening-tolerances.html",
     "storefront-shop-drawings-submittal.html",
-    "storefront-water-intrusion-repair.html",
 )
 FROZEN_TITLES = {
     "index.html": "Commercial Glazing Contractor Florida | ACG",

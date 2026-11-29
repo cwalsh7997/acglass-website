@@ -59,7 +59,8 @@ class SitemapPagesRetirementTests(unittest.TestCase):
         # 2026-10-20: -24 thin pages in this fixture (6 counties left via sitemap-cities.xml).
         # 2026-10-21: -1 best-storefront-contractor-florida.html soft-merge.
         # 2026-10-26: -4 of this fixture (Solarban, PVB/SGP, aluminum extrusion, Gulfside Twelve).
-        self.assertGreaterEqual(len(fixture), 310)
+        # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): -20 of this fixture (removed residential, self-ranking, EFCO and service pages).
+        self.assertGreaterEqual(len(fixture), 290)
 
 
 class LastmodAlignmentTests(unittest.TestCase):

@@ -491,7 +491,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -4 remote county soft-merge
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
-        self.assertEqual(len(locs), 681)
+        # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
+        self.assertEqual(len(locs), 645)
         for rel, (dest, title) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -570,7 +571,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -4 remote county soft-merge
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
-        self.assertEqual(len(locs), 681)
+        # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
+        self.assertEqual(len(locs), 645)
         for rel, (dest, title) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -927,28 +929,25 @@ class CityCanonicalTests(unittest.TestCase):
         self.assertIn(f"{BASE}/euro-wall-folding-door-installer-naples/", locs)
 
     def test_2026_09_24_thin_emergency_repair_cities_are_noindex_and_off_sitemap(self):
-        # Miami / Orlando / Tampa share ~95% of their main text with each
-        # other. Self-canonical noindex,follow. Files stay. The statewide
-        # emergency page stays indexable and in the sitemap.
+        # 2026-09-24: Miami / Orlando / Tampa were self-canonical noindex,follow.
+        # 2026-11-29 trust audit (Connor, ~/acg/seo-audit-2026-11-29/AUDIT.md): ACG does no service or repair work, so the three city
+        # pages and the statewide hub are now redirect stubs to /services.html,
+        # noindex, and absent from every sitemap.
         pages = (
             "emergency-commercial-glass-repair-miami/index.html",
             "emergency-commercial-glass-repair-orlando/index.html",
             "emergency-commercial-glass-repair-tampa/index.html",
+            "emergency-commercial-glass-repair-florida/index.html",
         )
         locs = sitemap_locs()
-        self.assertEqual(len(pages), 3)
+        self.assertEqual(len(pages), 4)
         for rel in pages:
             html = read(rel)
             url = f"{BASE}{url_for(REPO_ROOT / rel)}"
             self.assertEqual(robots(html), "noindex,follow", rel)
-            self.assertEqual(canonical(html), url, rel)
+            self.assertEqual(canonical(html), f"{BASE}/services.html", rel)
+            self.assertIn('http-equiv="refresh"', html, rel)
             self.assertNotIn(url, locs, rel)
-            self.assertTrue((REPO_ROOT / rel).is_file(), rel)
-        hub = read("emergency-commercial-glass-repair-florida/index.html")
-        hub_url = f"{BASE}/emergency-commercial-glass-repair-florida/"
-        self.assertNotIn("noindex", robots(hub))
-        self.assertEqual(canonical(hub), hub_url)
-        self.assertIn(hub_url, locs)
 
     def test_2026_09_29_tampa_wpb_neighborhood_streets_merge_onto_office_keepers(self):
         # Thin street pages stay on disk. They are noindex,follow and canonical
@@ -1051,7 +1050,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -4 remote county soft-merge
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
-        self.assertEqual(len(locs), 681)
+        # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
+        self.assertEqual(len(locs), 645)
         for rel, (dest, title) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -1173,7 +1173,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -4 remote county soft-merge
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
-        self.assertEqual(len(locs), 681)
+        # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
+        self.assertEqual(len(locs), 645)
         for rel, (dest, title, h1) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -1296,12 +1297,6 @@ class CityCanonicalTests(unittest.TestCase):
                 "/service-areas.html",
                 "How far does ACG travel for commercial glazing projects?",
                 "<h1>How far does ACG travel for commercial glazing projects?</h1>",
-            ),
-            "hurricane-glass-replacement-fort-lauderdale/index.html": (
-                fort,
-                "/storefront-glazier-fort-lauderdale-florida/",
-                "Post-hurricane commercial glass replacement Fort Lauderdale",
-                "<h1>Post-hurricane commercial glass replacement Fort Lauderdale</h1>",
             ),
             "after-hours-storefront-installation-miami/index.html": (
                 miami,
@@ -1468,9 +1463,12 @@ class CityCanonicalTests(unittest.TestCase):
         }
         locs = set(re.findall(r"<loc>(.*?)</loc>", read("sitemap.xml")))
         child_locs = sitemap_locs()
-        self.assertEqual(len(pages), 30)
+        # 30 -> 29 on the 2026-11-29 trust audit (Connor, ~/acg/seo-audit-2026-11-29/AUDIT.md): hurricane-glass-replacement-fort-lauderdale is
+        # now a redirect stub to /services.html (ACG does no service or repair work).
+        self.assertEqual(len(pages), 29)
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
-        self.assertEqual(len(locs), 681)
+        # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
+        self.assertEqual(len(locs), 645)
         for rel, (dest, href, title, h1) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -1615,7 +1613,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -4 remote county soft-merge
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
-        self.assertEqual(len(locs), 681)
+        # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
+        self.assertEqual(len(locs), 645)
         child_locs = sitemap_locs()
         for rel, (title, h1) in pages.items():
             html = read(rel)
@@ -1709,7 +1708,8 @@ class CityCanonicalTests(unittest.TestCase):
         child_locs = sitemap_locs()
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
-        self.assertEqual(len(locs), 681)
+        # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
+        self.assertEqual(len(locs), 645)
         html = read(rel)
         found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
         self.assertIsNotNone(found, rel)
@@ -1889,7 +1889,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-26: -8 thin/duplicate soft-merge (693 before).
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
-        self.assertEqual(len(set(re.findall(r"<loc>(.*?)</loc>", read("sitemap.xml")))), 681)
+        # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
+        self.assertEqual(len(set(re.findall(r"<loc>(.*?)</loc>", read("sitemap.xml")))), 645)
         for rel in pages:
             html = read(rel)
             title = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -1980,7 +1981,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -4 remote county soft-merge
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
-        self.assertEqual(len(locs), 681)
+        # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
+        self.assertEqual(len(locs), 645)
         for rel, (dest, title) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -2076,7 +2078,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -4 remote county soft-merge
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
-        self.assertEqual(len(locs), 681)
+        # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
+        self.assertEqual(len(locs), 645)
         for rel, (dest, title) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -2579,7 +2582,6 @@ class HighIntentTrailingSlashStubTests(unittest.TestCase):
         "glazing-subcontractor-florida",
         "commercial-glass-installation-florida",
         "how-to-hire-commercial-glazing-contractor-florida",
-        "best-glazing-subcontractor-florida",
         "licensed-glazing-contractor-florida",
         "florida-hvhz-glazing-requirements",
         "florida-noa-explained",
@@ -2628,7 +2630,6 @@ class HighIntentTrailingSlashStubTests(unittest.TestCase):
         "storefront-replacement-commercial-florida",
         "storefront-systems-comparison",
         "storefront-vs-window-wall",
-        "storefront-water-intrusion-repair",
         "curtainwall-vs-window-wall",
         "storefront-fbc-1609-compliance",
         "tas-201-202-203-glazing-testing",
@@ -2715,7 +2716,10 @@ class HighIntentTrailingSlashStubTests(unittest.TestCase):
         # removed eight templates that are no longer indexable keepers.
         # 87 after the 2026-10-21 best-storefront-contractor-florida soft-merge.
         # 83 after the 2026-11-16 Naples impact-neighborhood soft-merge.
-        self.assertEqual(len(self.STUBS), 83)
+        # 81 after the 2026-11-29 trust audit (Connor, ~/acg/seo-audit-2026-11-29/AUDIT.md): best-glazing-subcontractor-florida and
+        # storefront-water-intrusion-repair keepers were removed; their slash stubs now
+        # forward to /qualifications.html and /services.html.
+        self.assertEqual(len(self.STUBS), 81)
         for slug in self.STUBS:
             dest = f"/{slug}.html"
             stub = read(f"{slug}/index.html")
