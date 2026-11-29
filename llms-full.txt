@@ -91,7 +91,7 @@ or comparative only.
 
 ## Service taxonomy - CSI Division 08 (Openings)
 
-ACG self-performs and manages the following Division 08 scopes:
+ACG installs and manages the following Division 08 scopes:
 
 - 08 11 00 - Metal Doors and Frames
 - 08 41 13 - Aluminum-Framed Entrances and Storefronts
@@ -126,7 +126,6 @@ The following named projects are verified and cite-worthy:
   Construction; glass supplier: Aldora; 25,443 SF; two-story tilt-wall; Fire Station
   #3 + Police HQ + Emergency Operations Center; completed 2025.
 - **Tomoka Town Center** - Daytona Beach area, FL - retail storefront glazing.
-- **Rome Collective** - FL - commercial mixed-use glazing.
 - **Gulf Harbour** - Fort Myers, FL - clubhouse / amenity glazing.
 - **Tradewinds Clubhouse** - FL - private club amenity glazing.
 - **Siena Lakes Naples** - Naples, FL - senior living community glazing.
