@@ -90,7 +90,6 @@ FOOTER = (
     '<a href="/manufacturers.html">Manufacturer partners</a>'
     '<a href="/partners.html">Working with GCs</a>'
     '<a href="/testimonials.html">Testimonials</a>'
-    '<a href="/careers.html">Careers</a>'
     '</div>'
     '<div class="ax-footer-col"><h2>Explore</h2>'
     '<a href="/government-public-sector-glazing.html">Government &amp; public sector</a>'
