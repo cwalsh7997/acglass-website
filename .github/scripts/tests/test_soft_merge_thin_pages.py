@@ -78,7 +78,9 @@ class ThinPageSoftMergeTests(unittest.TestCase):
         master = re.findall(r"<loc>(.*?)</loc>", read("sitemap.xml"))
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-16: -5 soft-merged (four Naples impact neighborhoods, ESWindows vs PGT).
-        self.assertEqual(len(master), 725)
+        # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
+        # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
+        self.assertEqual(len(master), 689)
         for rel, parent in MERGED.items():
             if rel.endswith("/index.html"):
                 url = f"{BASE}/{rel[: -len('index.html')]}".rstrip("/")

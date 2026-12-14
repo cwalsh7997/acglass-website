@@ -57,6 +57,10 @@ LANDMARK_ONLY_PAGES = (
 # (new header, menu and footer; css/acg-arch-chrome.css + js/acg-arch-chrome.js). Verified
 # byte-identical outside the replaced header/footer and the two include tags; jsonld unchanged.
 # 2026-11-22: rebaselined for the site-wide ownership wording update. Only the changed digests were replaced; counts and all other fragments are unchanged.
+# visible fingerprints rebaselined on the 2026-11-29 trust audit (Connor, ~/acg/seo-audit-2026-11-29/AUDIT.md): the footer
+# "Not affiliated with AGC Inc or ACG Glass & Metals" line now appears on About and Contact only,
+# and the "Luxury Residential" / "Post-Hurricane Rebuilds" market pills were removed (commercial-only, no service work).
+# head, jsonld, scripts and hrefs are unchanged (checked before rebaselining).
 LANDMARK_ONLY_FINGERPRINTS = {
     "impact-windows-doors.html": {
         # hrefs and visible rebaselined 2026-12-14 (menu and footer relink to the rebuilt hubs): only link targets in the shared menu and footer changed, plus three added footer links; every other fingerprint is unchanged (verified against 0dd57120e).
@@ -85,7 +89,8 @@ LANDMARK_ONLY_FINGERPRINTS = {
         # visible rebaselined 2026-10-21 with the #380 hurricane-glass section and Haines City wording.
         # visible rebaselined 2026-10-26: H2 "Authorized on the impact windows & doors"
         # became "Installed on the ...". head, jsonld, scripts, and hrefs unchanged.
-        "visible": "5561ebe649e2630e05fa0df739e9fec5ea926a9cd8e155a7f595ade9ba4b2d98",
+        # 2026-12-14: trust-audit branch carried onto the rebuilt site. This value reflects both the 2026-11-29 trust-fix text change and the 2026-12-14 menu and footer relink; no other fragment moved.
+        "visible": "987e522b36ffe4b4786114e8a9b4bede134943d65b3db7b0212a4a6f642d3ebb",
     },
     "multi-slide-bifold-doors.html": {
         # hrefs and visible rebaselined 2026-12-14 (menu and footer relink to the rebuilt hubs): only link targets in the shared menu and footer changed, plus three added footer links; every other fingerprint is unchanged (verified against 0dd57120e).
@@ -117,7 +122,8 @@ LANDMARK_ONLY_FINGERPRINTS = {
         "hrefs": "25e8c4d6bc78232f81b2b613efe18169674651cfee1b05af8cd3a7001a8794fd",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
-        "visible": "4ec2f5b36852ca16823e3adbec3039fbd759cf21330c845c5adcbcc99489738f",
+        # 2026-12-14: trust-audit branch carried onto the rebuilt site. This value reflects both the 2026-11-29 trust-fix text change and the 2026-12-14 menu and footer relink; no other fragment moved.
+        "visible": "0374e443a216a710e0009de0e09165c24e0d52c49286f34df844cefeff38dd42",
     },
     "privacy-policy.html": {
         # hrefs and visible rebaselined 2026-12-14 (menu and footer relink to the rebuilt hubs): only link targets in the shared menu and footer changed, plus three added footer links; every other fingerprint is unchanged (verified against 0dd57120e).
@@ -134,7 +140,8 @@ LANDMARK_ONLY_FINGERPRINTS = {
         "hrefs": "1dc5b2b630fbf62709714f1f907bd523bf4089f61240f4ffceff62c5c3172940",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
-        "visible": "e030576a13a4c59efb93a5f43d7f8bab9ed067c933ad9e917fb53015e381acc8",
+        # 2026-12-14: trust-audit branch carried onto the rebuilt site. This value reflects both the 2026-11-29 trust-fix text change and the 2026-12-14 menu and footer relink; no other fragment moved.
+        "visible": "39555f0685f2c31ebd348e47b123dd4e6cbc49817f18a5e0c0e421cc5bc6d72b",
     },
     "terms-of-use.html": {
         # hrefs and visible rebaselined 2026-12-14 (menu and footer relink to the rebuilt hubs): only link targets in the shared menu and footer changed, plus three added footer links; every other fingerprint is unchanged (verified against 0dd57120e).
@@ -151,7 +158,8 @@ LANDMARK_ONLY_FINGERPRINTS = {
         "hrefs": "1dc5b2b630fbf62709714f1f907bd523bf4089f61240f4ffceff62c5c3172940",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
-        "visible": "56da800bd2eb54d8c08140d427f5170165aa01e0c31b8ad742979c7e0d9454a9",
+        # 2026-12-14: trust-audit branch carried onto the rebuilt site. This value reflects both the 2026-11-29 trust-fix text change and the 2026-12-14 menu and footer relink; no other fragment moved.
+        "visible": "af744da46d1d4498ebecdbe9b7d00c1dd919fa4df6165278393d82406fb5fdc3",
     },
 }
 

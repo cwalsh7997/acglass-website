@@ -47,7 +47,6 @@
     "live": "HEAD probe of 612 URLs with redirects disabled, 2026-07-29: 200x542 301x69, server=cloudflare on every response"
   },
   "frozen_prefixes": [
-    "/commercial-glazier-near-me-west-palm-beach/",
     "/impact-windows-palm-beach.html",
     "/"
   ],
@@ -120,7 +119,13 @@
     "2026-09-14 -- Stubbed /west-palm-beach-commercial-glazing.html onto",
     "   /storefront-glazier-west-palm-beach-florida/ (noindex,follow + canonical + HTML refresh).",
     "   File stays on disk. WPB commercial-glazing and storefront intents stay frozen with no",
-    "   declared primary; a storefront-glazier URL cannot become the commercial-glazing primary."
+    "   declared primary; a storefront-glazier URL cannot become the commercial-glazing primary.",
+    "2026-11-29 -- Removed /commercial-glazier-near-me-west-palm-beach/ from the byte freeze.",
+    "Reason: Connor (owner) approved lifting it on 2026-11-29 to remove claims ACG cannot honor: the",
+    "   'Service + retrofit: emergency repair, gasket replacement, IGU swaps, hardware service' block",
+    "   (ACG does no service work) and the sitewide footer competitor line. Title, meta description,",
+    "   H1, canonical and links are unchanged. /impact-windows-palm-beach.html stays frozen for now",
+    "   because test_canonical_freeze uses it as the wpb-links fixture; it is lifted in a follow-up."
   ],
   "_frozen_note": [
     "West Palm Beach holds #1 organic for 'commercial glazing contractor west palm beach'",

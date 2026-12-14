@@ -40,10 +40,12 @@ FONT = ROOT / "fonts" / "inter-variable-latin.woff2"
 # now points at /case-study-gulfside-twelve.html. forms, images, jsonld,
 # metadata, and scripts are unchanged.
 # 2026-11-22: rebaselined for the site-wide ownership wording update. Only the changed digests were replaced; counts and all other fragments are unchanged.
+# body rebaselined on the 2026-11-29 trust audit (Connor, ~/acg/seo-audit-2026-11-29/AUDIT.md): only the footer "Not affiliated" line left this page.
 PROTECTED_HASHES = {
     # anchors and body rebaselined 2026-12-14 (menu and footer relink to the rebuilt hubs): only link targets in the shared menu and footer changed, plus three added footer links; every other fingerprint is unchanged (verified against 0dd57120e).
     "anchors": "48c8dbac96848639abbaf5dbe98c08b17111d48e060003332854caa951d89459",
-    "body": "094615ac1c02a71cf1409dffca423260ba20db921ae11bfee9aa2687a7d3e7e7",
+    # 2026-12-14: trust-audit branch carried onto the rebuilt site. This value reflects both the 2026-11-29 trust-fix text change and the 2026-12-14 menu and footer relink; no other fragment moved.
+    "body": "50b9e373f0d8e190712f1f66e37eed1582c755a84dbbecff3d01b777261ab784",
     "forms": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "images": "59ccfef5b2b2882acbcdc80aa4bbeb2a4d6c8f3309ce23d3ca6a02fb909baeba",
     "jsonld": "cf8be9f3f9f118b8ed4260510f3920e4c3a9f3c8c2dff3d7624bbfe7d9097170",

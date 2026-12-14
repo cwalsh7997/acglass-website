@@ -13,11 +13,8 @@ META_TAG = re.compile(r"<meta\b[^>]*>", re.I)
 ATTR = re.compile(r"([:\w-]+)\s*=\s*([\'\"])(.*?)\2", re.S)
 
 PAGES = (
-    "1172-s-harbor.html",
     "after-hours-storefront-installation-miami/index.html",
     "approvals/index.html",
-    "736-lagoon-dr.html",
-    "2143-carib-circle.html",
     "aluminum-extrusion-grades-commercial-glazing/index.html",
     "aluminum-vs-vinyl-windows-commercial/index.html",
     "architect-specs/section-08-87-13-fire-rated-glazing.html",
@@ -33,15 +30,12 @@ PAGES = (
     "case-study-tomoka-town-center.html",
     "case-study-tradewinds-clubhouse.html",
     "city-of-haines-emergency.html",
-    "commercial-glass-board-up-emergency-florida/index.html",
-    "commercial-glass-replacement-vs-repair/index.html",
     "commercial-glazing-bid-comparison-florida/index.html",
     "commercial-glazing-for-reits-florida/index.html",
     "commercial-glazing-owner-direct-restaurant-florida/index.html",
     "commercial-glazing-near-me-florida.html",
     "commercial-glazing-melbourne-fl.html",
     "commercial-glazing-parkland-fl.html",
-    "case-study-rome-collective.html",
     "commercial-glazing-windermere.html",
     "curtainwall-installation.html",
     "educational-institutional-glazing.html",
@@ -55,7 +49,6 @@ PAGES = (
     "how-long-does-commercial-glazing-take-to-install/index.html",
     "how-to-hire-commercial-glazier-florida/index.html",
     "how-to-spec-commercial-impact-glass/index.html",
-    "hurricane-glass-replacement-fort-lauderdale/index.html",
     "can-acg-handle-healthcare-glazing-occupied-facility/index.html",
     "how-to-hire-commercial-glazing-contractor-florida.html",
     "ifly-miami.html",
@@ -73,7 +66,6 @@ PAGES = (
     "storefront-bid-checklist-for-gcs.html",
     "low-e-glass-explained-florida/index.html",
     "tradewinds-hobe-sound.html",
-    "villa-lonz-riviera-beach.html",
     "wild-blue-clubhouse.html",
 )
 

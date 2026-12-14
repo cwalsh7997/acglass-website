@@ -227,7 +227,9 @@ class BlogEndCtaTests(unittest.TestCase):
         # 2 -> 3 on 2026-09-09: blog/panther-national-clubhouse-glazing.html
         # became a redirect stub when Panther National was removed from the site
         # on Connor's instruction. A stub correctly carries no chrome and no CTA.
-        self.assertEqual(stubs, 3)
+        # 3 -> 14 on 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 11 blog posts became redirect stubs
+        # (4 residential project posts, 7 service and repair posts).
+        self.assertEqual(stubs, 14)
         self.assertIn("file !== 'index.html'", CHROME_JS)
 
     def test_skip_detects_existing_body_button_helpers_in_js(self):

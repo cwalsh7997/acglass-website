@@ -119,8 +119,7 @@
     { "name": "Wild Blue Clubhouse", "location": "Lakewood Ranch, FL", "page": "https://acglass.com/wild-blue-clubhouse.html" },
     { "name": "Haines City EOC", "location": "Haines City, FL", "page": "https://acglass.com/case-study-haines-city-eoc.html" },
     { "name": "Gulf Harbour", "location": "Fort Myers, FL", "page": "https://acglass.com/gulf-harbour-country-club.html" },
-    { "name": "Tomoka Town Center", "location": "Daytona Beach, FL", "page": "https://acglass.com/case-study-tomoka-town-center.html" },
-    { "name": "Rome Collective", "location": "Florida", "page": "https://acglass.com/case-study-rome-collective.html" }
+    { "name": "Tomoka Town Center", "location": "Daytona Beach, FL", "page": "https://acglass.com/case-study-tomoka-town-center.html" }
   ],
   "florida_county_code": {
     "_source": "Florida Building Code 8th Edition (2023), Chapter 16 wind loads. Coastal designations per FBC 1609.1.2. HVHZ per FBC 1620 - only Miami-Dade and Broward counties qualify. WBDR per FBC 1609.2.",
