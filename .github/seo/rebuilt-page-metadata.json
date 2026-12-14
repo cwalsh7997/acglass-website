@@ -2,7 +2,7 @@
   "/federal/": {
     "file": "federal/index.html",
     "title": "Federal Glazing for Prime Contractors, Division 08 | ACG",
-    "description": "We quote glass, framing and entrances for federal primes nationwide. We install in Florida and supply materials for your crew. Registered in SAM.gov."
+    "description": "We quote glass, framing and entrances for federal primes nationwide. We install in Florida and supply materials for your crew."
   },
   "/private/": {
     "file": "private/index.html",
@@ -37,7 +37,7 @@
   "/qualifications/": {
     "file": "qualifications/index.html",
     "title": "Glazing Contractor Qualifications & Prequalification | ACG",
-    "description": "Florida license CGC #1531993, SAM.gov registration, UEI, CAGE and NAICS codes, capability statements and prequalification requests for ACG."
+    "description": "Company credentials, federal identifiers and capability statements for commercial estimators and federal prime contractors."
   },
   "/resources/": {
     "file": "resources/index.html",
