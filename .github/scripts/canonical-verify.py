@@ -121,8 +121,8 @@ HELD_CROSS_CANONICAL_EDGE_HASHES = {
         "7c5c5fad09c591864adcf7365390c03b45e4b63c8d1f0d153212aade49adc275",
     # gulfside-twelve.html no longer links /division-08-scope.html. The badge
     # now points at /lee-county/, which matches the wind-zone card.
-    ("resources/index.html", "/division-08-scope.html"):
-        "274de0d24be2d17225d493ae67c6f48656aeabb245b0cbe1662199989dd0b24f",
+    # 2026-12-13: the rebuilt resources/index.html links no alias, so its hold
+    # on /division-08-scope.html is retired.
 }
 
 
@@ -730,16 +730,30 @@ def check_frozen(rep: Report, reg: dict, base_ref: str) -> None:
         # 2026-10-20: the first line carries the statewide phrase. The longer
         # "Florida commercial glazing contractor." wraps to four lines at phone
         # width, so the settled line is the three-word form.
-        AUTHORISED_ROOT_H1 = "Florida commercial glazing. Written bid in 48 hours."
+        # Connor 2026-12-13: the rebuilt homepage's H1 is the company name.
+        AUTHORISED_ROOT_H1 = "American Commercial Glass"
         h1f = failures.get("h1", "")
         if url == "/" and h1f.endswith(f"now {AUTHORISED_ROOT_H1!r}"):
             failures.pop("h1")
-        # Connor 2026-09-14: office cities stay off the hero subtitle. The
-        # lost WPB segment is that city list only; any other WPB-text loss
-        # still fails.
-        AUTHORISED_LOST_WPB = "West Palm Beach, Naples, and Tampa."
-        wpb = failures.get("wpb-text", "")
-        if url == "/" and wpb.startswith("1 removed") and AUTHORISED_LOST_WPB in wpb:
+        # Connor 2026-09-14: office cities stay off the hero subtitle. That
+        # city list left main long ago, so its one-segment exception is
+        # replaced by the set below.
+        # Connor 2026-12-13: the rebuilt homepage keeps the headquarters
+        # address and the West Palm Beach storefront link in its footer. These
+        # four segments belonged to the old layout and went with it. Losing
+        # any segment outside this set still fails.
+        AUTHORISED_LOST_WPB = {
+            "01 / HEADQUARTERS West Palm Beach",
+            "American Commercial Glass is a federal-ready commercial glazing "
+            "contractor based in West Palm Beach, Florida, registered and "
+            "qualified to bid government and institutional glazing: storefront, "
+            "curtainwall, impact-rated openings, and secure entrances for "
+            "federal, state, municipal and institutional facilities.",
+            "West Palm Beach Padel Club",
+            "West Palm Beach, FL",
+        }
+        if url == "/" and "wpb-text" in failures and (
+                _wpb_text(base_text) - _wpb_text(read(rel)) <= AUTHORISED_LOST_WPB):
             failures.pop("wpb-text")
         # D6 obligation 4 (locked) requires the unapproved bonding claim off the
         # homepage. Questionnaire item 20 is open and no surety letter is confirmed,
@@ -750,12 +764,14 @@ def check_frozen(rep: Report, reg: dict, base_ref: str) -> None:
         # on a stacked branch. Only this exact final description passes; any other
         # change to the homepage description still fails, whatever the base.
         # Connor authorised 2026-09-09.
+        # Connor 2026-12-13: the rebuilt homepage's description replaces it.
         AUTHORISED_ROOT_DESCRIPTION = (
-            "Florida's commercial glazing contractor for storefront, curtainwall, "
-            "and impact glass. FL CGC #1531993. Get a scope in 48 hrs."
+            "American Commercial Glass supplies and installs storefronts, curtain "
+            "walls and specialty glass for general contractors, developers and "
+            "federal primes."
         )
         md = failures.get("meta-description", "")
-        if url == "/" and md.endswith(f'now "{AUTHORISED_ROOT_DESCRIPTION}"'):
+        if url == "/" and md.endswith(f"now {AUTHORISED_ROOT_DESCRIPTION!r}"):
             failures.pop("meta-description")
         for field in spec["protected_fields"]:
             detail = failures.get(field, "")

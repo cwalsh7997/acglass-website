@@ -118,10 +118,12 @@ class DeliveryClaimTests(unittest.TestCase):
         root = SCRIPTS_DIR.parents[1]
         source = (root / "projects/index.html").read_text(encoding="utf-8")
         self.assertNotIn("Tennessee from Q3 2026", source)
+        # 2026-12-13: the rebuilt portfolio has no office sentence to attach
+        # the claim to, so the retired sentence is put back as a paragraph.
         restored = source.replace(
-            "ACG operates Florida offices in West Palm Beach (HQ), Naples, and Tampa",
-            "ACG operates four offices across two states - serving Florida now, "
-            "Tennessee from Q3 2026. ACG operates Florida offices in West Palm Beach (HQ), Naples, and Tampa",
+            "</main>",
+            "<p>ACG operates four offices across two states - serving Florida now, "
+            "Tennessee from Q3 2026.</p></main>",
             1,
         )
         self.assertNotEqual(restored, source)
@@ -206,11 +208,13 @@ class ReferenceInventoryTests(unittest.TestCase):
             {
                 # 2026-11-29 trust audit (Connor, ~/acg/seo-audit-2026-11-29/AUDIT.md): 138 to 136. blog/736-lagoon-dr-glazing.html became a
                 # redirect stub and drafts/ left the public site.
-                "document_sources": 136,
+                # 2026-12-14: carried onto the rebuilt site, where main already counted 136: the same two sources leave, 136 to 134,
+                # outside discovery 61 to 59, and 132 to 130 without the recorded edge sources.
+                "document_sources": 134,
                 "path_or_title_discovery": 75,
-                "outside_discovery": 61,
+                "outside_discovery": 59,
                 "known_edge_301_sources": 4,
-                "document_sources_excluding_recorded_edge_sources": 132,
+                "document_sources_excluding_recorded_edge_sources": 130,
                 "excluded_non_page_fragments": 1,
             },
         )
@@ -221,7 +225,7 @@ class ReferenceInventoryTests(unittest.TestCase):
             },
             {
                 "path_or_title_discovery": 75,
-                "stale_operating_claim_hold": 12,
+                "stale_operating_claim_hold": 10,
                 "mixed_claim_review": 1,
                 "biography_only": 35,
                 "technical_or_market_review": 8,
@@ -1710,6 +1714,40 @@ class TennesseeDisambiguationLaneTests(unittest.TestCase):
             if guard.is_tn_page(rel, source):
                 offenders.append(rel)
         self.assertEqual(offenders, [])
+
+
+class SiteScriptTests(unittest.TestCase):
+    # 2026-12-13: the rebuilt pages render part of their copy from script
+    # files, which the guard's file walk (HTML, CSS, llms files) does not
+    # read. These two tests run the guard's own rules over every site
+    # script: the Tennessee token, then the positioning, delivery and
+    # headquarters claims.
+
+    def _scripts(self):
+        root = SCRIPTS_DIR.parents[1]
+        for path in sorted(root.rglob("*.js")):
+            rel = path.relative_to(root)
+            if set(rel.parts) & {".git", "node_modules", ".github"}:
+                continue
+            yield rel.as_posix(), path.read_text(encoding="utf-8", errors="replace")
+
+    def test_no_site_script_carries_a_tennessee_reference(self):
+        # No site script names Tennessee today, so a new mention fails
+        # here instead of going unclassified.
+        hits = [rel for rel, text in self._scripts() if guard.TN_CONTENT_TOKEN.search(text)]
+        self.assertEqual(hits, [])
+
+    def test_no_site_script_carries_a_guarded_claim(self):
+        out = []
+
+        def fail(path, msg):
+            out.append(f"{path}: {msg}")
+
+        for rel, text in self._scripts():
+            guard.check_prohibited_public_positioning(rel, text, fail)
+            guard.check_delivery_claims(rel, text, fail)
+            guard.check_hq_language(rel, text, fail)
+        self.assertEqual(out, [])
 
 
 if __name__ == "__main__":

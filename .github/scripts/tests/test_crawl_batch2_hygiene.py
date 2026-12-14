@@ -492,7 +492,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
-        self.assertEqual(len(locs), 645)
+        # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
+        self.assertEqual(len(locs), 689)
         for rel, (dest, title) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -572,7 +573,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
-        self.assertEqual(len(locs), 645)
+        # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
+        self.assertEqual(len(locs), 689)
         for rel, (dest, title) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -1051,7 +1053,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
-        self.assertEqual(len(locs), 645)
+        # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
+        self.assertEqual(len(locs), 689)
         for rel, (dest, title) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -1174,7 +1177,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
-        self.assertEqual(len(locs), 645)
+        # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
+        self.assertEqual(len(locs), 689)
         for rel, (dest, title, h1) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -1468,7 +1472,8 @@ class CityCanonicalTests(unittest.TestCase):
         self.assertEqual(len(pages), 29)
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
-        self.assertEqual(len(locs), 645)
+        # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
+        self.assertEqual(len(locs), 689)
         for rel, (dest, href, title, h1) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -1493,7 +1498,8 @@ class CityCanonicalTests(unittest.TestCase):
             (
                 "index.html",
                 "<title>Commercial Glazing Contractor Florida | ACG</title>",
-                '<h1 id="hero-title"><span class="l1">Florida commercial glazing.</span>',
+                # Connor 2026-12-13: the rebuilt homepage's H1.
+                "<h1>American<br>Commercial<wbr> Glass</h1>",
             ),
             (
                 "florida-commercial-glazing/index.html",
@@ -1614,7 +1620,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
-        self.assertEqual(len(locs), 645)
+        # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
+        self.assertEqual(len(locs), 689)
         child_locs = sitemap_locs()
         for rel, (title, h1) in pages.items():
             html = read(rel)
@@ -1709,7 +1716,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
-        self.assertEqual(len(locs), 645)
+        # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
+        self.assertEqual(len(locs), 689)
         html = read(rel)
         found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
         self.assertIsNotNone(found, rel)
@@ -1890,7 +1898,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-26: -8 thin/duplicate soft-merge (693 before).
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
-        self.assertEqual(len(set(re.findall(r"<loc>(.*?)</loc>", read("sitemap.xml")))), 645)
+        # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
+        self.assertEqual(len(set(re.findall(r"<loc>(.*?)</loc>", read("sitemap.xml")))), 689)
         for rel in pages:
             html = read(rel)
             title = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -1982,7 +1991,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
-        self.assertEqual(len(locs), 645)
+        # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
+        self.assertEqual(len(locs), 689)
         for rel, (dest, title) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -2079,7 +2089,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-06: -1 Florida glass statistics soft-merge
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
-        self.assertEqual(len(locs), 645)
+        # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
+        self.assertEqual(len(locs), 689)
         for rel, (dest, title) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -2424,16 +2435,17 @@ class HomepageJsonLdTests(unittest.TestCase):
         )
         self.assertNotIn("Florida & Tennessee commercial glazing contractor", html)
         # Wave-4 / semantic freeze: title, meta, og, H1 stay put.
+        # Connor 2026-12-13: the rebuilt homepage's description and H1.
         self.assertIn("<title>Commercial Glazing Contractor Florida | ACG</title>", html)
         self.assertIn(
-            'content="Florida\'s commercial glazing contractor for storefront, curtainwall, and impact glass',
+            'name="description" content="American Commercial Glass supplies and installs storefronts, curtain walls and specialty glass',
             html,
         )
         self.assertIn(
             'property="og:title" content="Commercial Glazing Contractor Florida | ACG"',
             html,
         )
-        self.assertIn('<span class="l1">Florida commercial glazing.</span>', html)
+        self.assertIn("<h1>American<br>Commercial<wbr> Glass</h1>", html)
 
 
 class NashvilleResidualTests(unittest.TestCase):

@@ -1,16 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Contact ACG</title>
-  <link rel="canonical" href="https://acglass.com/contact.html">
-  <meta property="og:image" content="https://acglass.com/images/projects/736-lagoon-dr/hero-pool-twilight.jpg">
-  <meta name="twitter:image" content="https://acglass.com/images/projects/736-lagoon-dr/hero-pool-twilight.jpg">
-  <meta http-equiv="refresh" content="0; url=/contact.html">
-  <meta name="robots" content="noindex,follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e284f">
+<meta name="referrer" content="no-referrer">
+<title>Contact estimating | American Commercial Glass</title>
+<meta name="description" content="Invite American Commercial Glass to bid on a commercial or federal glazing package. Contact Connor Walsh for Florida installation or materials nationwide.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="preload" href="../type/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../type/plex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../division-base.css?v=17">
+<link rel="stylesheet" href="../visit.css?v=17">
+<link rel="stylesheet" href="../type/lettering.css?v=17">
+<link rel="stylesheet" href="contact.css?v=17">
+<script defer src="../visit.js?v=17"></script>
+<script defer src="../projects/projects.js?v=17"></script>
+<script defer src="contact.js?v=17"></script>
+<!-- SEARCH -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://acglass.com/contact/">
+<meta property="og:title" content="Contact estimating | American Commercial Glass">
+<meta property="og:description" content="Invite American Commercial Glass to bid on a commercial or federal glazing package. Contact Connor Walsh for installation in Florida or materials nationwide.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://acglass.com/contact/">
+<meta property="og:site_name" content="American Commercial Glass">
+<meta property="og:image" content="https://acglass.com/projects/photos/atlantic-fields-3.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact estimating | American Commercial Glass", "description": "Invite American Commercial Glass to bid on a commercial or federal glazing package. Contact Connor Walsh for installation in Florida or materials nationwide.", "url": "https://acglass.com/contact/", "image": "https://acglass.com/projects/photos/atlantic-fields-3.webp", "publisher": {"@type": "Organization", "@id": "https://acglass.com/#organization", "name": "American Commercial Glass", "legalName": "American Commercial Glass, Inc.", "url": "https://acglass.com/", "telephone": "+17724867711", "email": "connor@acglass.com", "logo": "https://acglass.com/assets/acg.png", "foundingDate": "2021"}}</script>
+<!-- /SEARCH -->
 </head>
-<body>
-  <p>Redirecting to <a href="/contact.html">contact page</a>.</p>
-  <script>window.location.replace("/contact.html");</script>
+<body data-section="contact" id="top">
+<a class="skip" href="#estimating">Skip to estimating</a>
+<header class="head">
+ <a class="lockup" href="../" aria-label="American Commercial Glass home"><img src="../assets/white.png" width="338" height="72" alt="ACG"><span>Contact</span></a>
+ <nav class="navlinks" aria-label="Main navigation"><a href="../private/">Private Division</a><a href="../federal/">Federal Division</a><a href="../projects/">Portfolio</a></nav>
+ <button class="navtoggle" data-directory aria-label="Open menu" aria-expanded="false"><span>Menu</span><i></i></button>
+</header>
+<main>
+ <figure class="architecture">
+  <img id="detail" alt="" fetchpriority="high">
+  <noscript><img src="../projects/photos/atlantic-fields-1.webp" alt="Sliding glass walls at the Atlantic Fields Performance Center" width="1200" height="800"></noscript>
+  <figcaption><a id="view" href="../projects/?project=atlantic-fields&amp;frame=1"><span id="caption">Atlantic Fields</span><span id="place">Hobe Sound, FL</span></a></figcaption>
+ </figure>
+ <div class="desk" id="estimating">
+  <section id="choose" aria-labelledby="chooseTitle">
+   <h1 id="chooseTitle" tabindex="-1">Invite ACG to bid</h1>
+   <p class="intro">We install in Florida, supply materials nationwide and review federal bids across the country. We confirm coverage by job.</p>
+   <div class="paths">
+    <a href="?division=private" data-team="private"><span>Commercial project</span><small>GCs, developers and commercial owners</small></a>
+    <a href="?division=federal" data-team="federal"><span>Federal project</span><small>Prime contractors nationwide</small></a>
+   </div>
+   <noscript><p>Email Connor your project type, location, glazing scope and deadline. Use the approved channel for federal documents.</p></noscript>
+  </section>
+  <section id="invite" hidden aria-labelledby="kind">
+   <a id="switch" href="./">Change project type</a>
+   <p id="kind" role="heading" aria-level="1" tabindex="-1"></p>
+   <p id="reference" hidden></p>
+   <div class="scope" role="group" aria-label="Glazing package">
+    <button type="button" aria-pressed="true">Supply &amp; installation</button>
+    <button type="button" aria-pressed="false">Materials only</button>
+   </div>
+   <p id="instructions" aria-live="polite"></p>
+   <p class="note">Fill in what you know. You’ll review the email before sending.</p>
+   <div id="fields">
+    <label><span id="projectLabel">Project name</span><input id="project" maxlength="72" autocomplete="off"></label>
+    <label>City and state<input id="location" maxlength="55" autocomplete="off"></label>
+    <label>Bid due (time zone)<input id="deadline" maxlength="50" autocomplete="off"></label>
+    <label><span id="companyLabel">Company</span><input id="company" maxlength="60" autocomplete="organization"></label>
+    <label id="line"><span id="scopeLabel">Glazing scope</span><input id="scope" maxlength="185" autocomplete="off"></label>
+   </div>
+   <div class="draftTools"><!--email_off--><a class="acgPrimary" id="draft" href="mailto:connor@acglass.com">Open email draft</a><!--/email_off--><button class="acgRule" type="button" id="copyText" aria-live="polite">Copy invitation</button></div>
+   <div class="resources"><a id="pdf" href="../assets/ACG-Capabilities.pdf?v=17" target="_blank" rel="noopener">Capabilities (PDF)</a><a href="../qualifications/#request">Prequalification</a><a id="scheduleLink" href="../materials/ACG-Opening-Schedule.xlsx" download hidden>Opening schedule (Excel)</a></div>
+  </section>
+  <address>
+   <div class="person"><strong>Connor Walsh</strong><span>President &amp; estimator</span></div>
+   <div class="contactLine"><!--email_off--><a href="mailto:connor@acglass.com" id="email">connor@acglass.com</a><!--/email_off--><button class="acgRule" id="copyMail" aria-live="polite">Copy email</button></div>
+   <div class="contactLine"><a href="tel:+17724867711">(772) 486-7711</a><a class="acgRule" download href="Connor-Walsh.vcf?v=17" id="vcard">Save contact</a></div>
+  </address>
+ </div>
+</main>
+<footer>
+ <div class="places"><strong>American Commercial Glass, Inc.</strong><span>West Palm Beach</span><span>Naples</span><span>Tampa</span></div>
+ <div class="footnote"><span>Florida CGC #1531993</span><a href="../qualifications/">Qualifications</a><a href="../resources/">Estimator resources</a><a href="../privacy/">Privacy</a></div>
+ <p id="flagCredit" hidden><a href="https://www.dvidshub.net/video/750061/b-roll-flags-blowing-wind" id="footageSource">U.S. flag image</a> by Master Sgt. Matthew Hecht, New Jersey National Guard. No government endorsement is implied.</p>
+</footer>
 </body>
 </html>

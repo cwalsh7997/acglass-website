@@ -63,6 +63,7 @@ LANDMARK_ONLY_PAGES = (
 # head, jsonld, scripts and hrefs are unchanged (checked before rebaselining).
 LANDMARK_ONLY_FINGERPRINTS = {
     "impact-windows-doors.html": {
+        # hrefs and visible rebaselined 2026-12-14 (menu and footer relink to the rebuilt hubs): only link targets in the shared menu and footer changed, plus three added footer links; every other fingerprint is unchanged (verified against 0dd57120e).
         # head rebaselined 2026-10-01 (interior redesign): legacy stylesheet links and <style>
         # blocks swapped for acg-arch-interior.css; head is otherwise identical (verified by
         # stripping stylesheet links/style blocks from both versions). Other digests unchanged.
@@ -82,15 +83,17 @@ LANDMARK_ONLY_FINGERPRINTS = {
         # hrefs rebaselined 2026-10-21 with the #380 /send-plans.html link above.
         # hrefs rebaselined 2026-10-26: footer Gulfside Twelve link now points at
         # /case-study-gulfside-twelve.html. head, jsonld, scripts, visible unchanged.
-        "hrefs": "94f69120af54baddefa51bc265353eb602571e6dfc52d1eadbfa0a0a4fd57fc1",
+        "hrefs": "fa10698c4785ce2f1bb12b76207f03e4c566192749e40260ce74a803dc7ed15c",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
         # visible rebaselined 2026-10-21 with the #380 hurricane-glass section and Haines City wording.
         # visible rebaselined 2026-10-26: H2 "Authorized on the impact windows & doors"
         # became "Installed on the ...". head, jsonld, scripts, and hrefs unchanged.
-        "visible": "c358618d0c531db99fbea911ad6a3fd194bc550e12431d293d37834d2cce177c",
+        # 2026-12-14: trust-audit branch carried onto the rebuilt site. This value reflects both the 2026-11-29 trust-fix text change and the 2026-12-14 menu and footer relink; no other fragment moved.
+        "visible": "987e522b36ffe4b4786114e8a9b4bede134943d65b3db7b0212a4a6f642d3ebb",
     },
     "multi-slide-bifold-doors.html": {
+        # hrefs and visible rebaselined 2026-12-14 (menu and footer relink to the rebuilt hubs): only link targets in the shared menu and footer changed, plus three added footer links; every other fingerprint is unchanged (verified against 0dd57120e).
         # Rebaselined 2026-08-27 (second pass, first-party authorization sweep):
         # "Authorized Euro-Wall ..." removed from the Service JSON-LD
         # description in <head>, the "Authorized on the ..." H2 became
@@ -116,12 +119,14 @@ LANDMARK_ONLY_FINGERPRINTS = {
         # visible are unchanged.
         # hrefs rebaselined 2026-10-26: footer Gulfside Twelve link now points at
         # /case-study-gulfside-twelve.html. Other digests unchanged.
-        "hrefs": "e02519b9936714570fadfb9b84add04dcdd1050c26307c8614e080e027c90408",
+        "hrefs": "25e8c4d6bc78232f81b2b613efe18169674651cfee1b05af8cd3a7001a8794fd",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
-        "visible": "d7a2f2e4b87cf6e7802574e411433f99cd62aa73eb473d0a1ce1d9b1e36ec989",
+        # 2026-12-14: trust-audit branch carried onto the rebuilt site. This value reflects both the 2026-11-29 trust-fix text change and the 2026-12-14 menu and footer relink; no other fragment moved.
+        "visible": "0374e443a216a710e0009de0e09165c24e0d52c49286f34df844cefeff38dd42",
     },
     "privacy-policy.html": {
+        # hrefs and visible rebaselined 2026-12-14 (menu and footer relink to the rebuilt hubs): only link targets in the shared menu and footer changed, plus three added footer links; every other fingerprint is unchanged (verified against 0dd57120e).
         # head rebaselined 2026-10-01 (interior redesign): legacy stylesheet links and <style>
         # blocks swapped for acg-arch-interior.css; head is otherwise identical (verified by
         # stripping stylesheet links/style blocks from both versions). Other digests unchanged.
@@ -132,12 +137,14 @@ LANDMARK_ONLY_FINGERPRINTS = {
         "scripts": "963eafbfa8513bd14dfad0f3f38c1e891acdd0d9368ba988c5b9d63bd73d936a",
         # hrefs rebaselined 2026-10-26: footer Gulfside Twelve link now points at
         # /case-study-gulfside-twelve.html. Other digests unchanged.
-        "hrefs": "066d237b8d2b17c1c455b0cdc11889a7d8d23535f38c2f806fbeffd7f939b52a",
+        "hrefs": "1dc5b2b630fbf62709714f1f907bd523bf4089f61240f4ffceff62c5c3172940",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
-        "visible": "84b1687fb9b7836fa0c784d7941ddcf47a2b5058319b317ec385b6ced4308131",
+        # 2026-12-14: trust-audit branch carried onto the rebuilt site. This value reflects both the 2026-11-29 trust-fix text change and the 2026-12-14 menu and footer relink; no other fragment moved.
+        "visible": "39555f0685f2c31ebd348e47b123dd4e6cbc49817f18a5e0c0e421cc5bc6d72b",
     },
     "terms-of-use.html": {
+        # hrefs and visible rebaselined 2026-12-14 (menu and footer relink to the rebuilt hubs): only link targets in the shared menu and footer changed, plus three added footer links; every other fingerprint is unchanged (verified against 0dd57120e).
         # head rebaselined 2026-10-01 (interior redesign): legacy stylesheet links and <style>
         # blocks swapped for acg-arch-interior.css; head is otherwise identical (verified by
         # stripping stylesheet links/style blocks from both versions). Other digests unchanged.
@@ -148,10 +155,11 @@ LANDMARK_ONLY_FINGERPRINTS = {
         "scripts": "c735be55b3414e20be6f2949383558c7575e0b36b1fe63a6b969eef2e30401a0",
         # hrefs rebaselined 2026-10-26: footer Gulfside Twelve link now points at
         # /case-study-gulfside-twelve.html. Other digests unchanged.
-        "hrefs": "066d237b8d2b17c1c455b0cdc11889a7d8d23535f38c2f806fbeffd7f939b52a",
+        "hrefs": "1dc5b2b630fbf62709714f1f907bd523bf4089f61240f4ffceff62c5c3172940",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
-        "visible": "f9c05121d73ab699b2d198cada1ec64522ba4dd64a4def76d011f20474867f8c",
+        # 2026-12-14: trust-audit branch carried onto the rebuilt site. This value reflects both the 2026-11-29 trust-fix text change and the 2026-12-14 menu and footer relink; no other fragment moved.
+        "visible": "af744da46d1d4498ebecdbe9b7d00c1dd919fa4df6165278393d82406fb5fdc3",
     },
 }
 

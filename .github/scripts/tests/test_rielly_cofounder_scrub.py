@@ -49,7 +49,7 @@ def _iter_content_files():
             continue
         if path.relative_to(ROOT).parts[:2] == (".github", "agent-state"):
             continue
-        if path.suffix.lower() not in {".html", ".txt", ".json", ".xml", ".md"}:
+        if path.suffix.lower() not in {".html", ".txt", ".json", ".xml", ".md", ".js"}:
             continue
         yield path
 

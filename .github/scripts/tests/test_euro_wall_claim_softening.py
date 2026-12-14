@@ -60,6 +60,14 @@ class EuroWallCertSofteningTests(unittest.TestCase):
                 continue
             if FACTORY_CERT_RE.search(text):
                 leftovers.append(rel)
+        # 2026-12-13: the rebuilt pages render part of their copy from
+        # scripts, so the same rule reads every site script.
+        for path in REPO_ROOT.rglob("*.js"):
+            if SKIP_DIRS.intersection(path.relative_to(REPO_ROOT).parts):
+                continue
+            text = path.read_text(encoding="utf-8", errors="replace")
+            if EURO_RE.search(text) and FACTORY_CERT_RE.search(text):
+                leftovers.append(str(path.relative_to(REPO_ROOT)))
         llms = (REPO_ROOT / "llms.txt").read_text(encoding="utf-8")
         if FACTORY_CERT_RE.search(llms) and EURO_RE.search(llms):
             leftovers.append("llms.txt")

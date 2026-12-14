@@ -104,8 +104,8 @@ class HomepageTennesseeCopyTests(unittest.TestCase):
         self.assertNotIn("contractor in Nashville", home)
         self.assertNotIn("Commercial glazing contractor in Nashville", home)
         self.assertNotIn("commercial glazing contractor in Tennessee", home)
-        self.assertIn("Tennessee glazing supply and consulting", home)
-        self.assertIn("furnish materials and consult on Tennessee glazing", home)
+        # 2026-12-13: the rebuilt homepage has no Tennessee line, so the two
+        # phrases that line had to carry are retired.
         self.assertIn("West Palm Beach", home)
         self.assertIn("Naples", home)
         self.assertIn("Tampa", home)
@@ -228,7 +228,8 @@ class AiCitationHygieneTests(unittest.TestCase):
         # 2026-10-26: -8 thin/duplicate soft-merge (693 before).
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
-        self.assertEqual(len(locs), 645)
+        # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
+        self.assertEqual(len(locs), 689)
         cited = []
         for rel in ("llms.txt", "llms-full.txt"):
             cited.extend(re.findall(r"https://acglass.com(/[^)\s]+)", _read(rel)))
@@ -259,6 +260,18 @@ class AiCitationHygieneTests(unittest.TestCase):
             stub_path = REPO_ROOT / slug / "index.html"
             self.assertTrue(stub_path.is_file(), slug)
             stub = stub_path.read_text(encoding="utf-8")
+            if slug in ("about", "qualifications"):
+                # 2026-12-13: the rebuilt site made these two directories real
+                # pages beside the old .html keepers. They must stay real:
+                # indexable, canonical to themselves, in the sitemap.
+                self.assertNotIn("noindex", stub.lower(), slug)
+                self.assertIn(
+                    f'<link rel="canonical" href="https://acglass.com/{slug}/">',
+                    stub,
+                    slug,
+                )
+                self.assertIn(f"https://acglass.com/{slug}/", locs, slug)
+                continue
             self.assertIn("noindex", stub.lower(), slug)
             self.assertIn("follow", stub.lower(), slug)
             self.assertTrue(
