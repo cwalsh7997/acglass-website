@@ -67,8 +67,10 @@ REFERENCE_GROUPS = (
 REFERENCE_GROUP_MEMBERSHIP_SHA256 = {
     "path_or_title_discovery":
         "5bb0a9c96adbb0ddda60f70af3e7fd928b789fac7a0467c15b5aaf0c224d0d25",
+    # 2026-12-13: the rebuilt index.html and projects/index.html carry no
+    # Tennessee wording and left this group (12 to 10 paths).
     "stale_operating_claim_hold":
-        "deb8007c8d861ca32b97f1caf20d27c44589050462e4d93a1012ea6508ed8515",
+        "e77297dcf43a935e2480adc47eaa156035b40877a59cc50ab9bade7b0dfc6765",
     "mixed_claim_review":
         "875c20e4a22f237694248ad5101fada3ebd82d263f695f643435bd73e59d8798",
     "biography_only":

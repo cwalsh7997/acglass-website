@@ -24,24 +24,17 @@ class SendPlansCtaTests(unittest.TestCase):
     # unified label rather than the old wording.
     CTA = 'class="btn-plans" href="/send-plans.html">Send Us Plans</a>'
 
-    def test_homepage_send_plans_ctas_go_to_intake(self):
+    def test_homepage_bid_ctas_go_to_the_contact_page(self):
+        # Connor 2026-12-13: the rebuilt homepage sends bid invitations to the
+        # new contact page, so its /send-plans.html button pins and the old
+        # #contact block wording are retired. The destination is still the
+        # guarded thing: header, closing commercial and closing federal.
         html = read("index.html")
-        self.assertIn(self.CTA, html)
-        self.assertEqual(
-            html.count('href="/send-plans.html">Send Us Plans</a>'),
-            3,
-            "header, #contact, and footer should point the nav and closing CTAs at intake",
-        )
-        self.assertIn(
-            'class="hero-cta" href="/send-plans.html">Send plans for a 48-hr bid</a>',
-            html,
-        )
+        self.assertIn('<a class="invite" href="contact/">', html)
+        self.assertIn('href="contact/?division=private">Commercial bids</a>', html)
+        self.assertIn('href="contact/?division=federal">Federal bids</a>', html)
         self.assertNotIn('href="/scope-engine.html">Send Us Plans</a>', html)
         self.assertIn("<title>Commercial Glazing Contractor Florida | ACG</title>", html)
-        self.assertIn("Drawing set over 9 MB?", html)
-        self.assertIn("BuildingConnected", html)
-        self.assertIn("same 48-hour scope", html)
-        self.assertIn("Bid invite: BuildingConnected", html)
 
     def test_shared_chrome_send_plans_goes_to_intake(self):
         # 2026-10-01: these pages carry the shared architectural chrome; its header CTA is

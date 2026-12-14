@@ -365,30 +365,24 @@ class CannibalizationTests(unittest.TestCase):
             tampa,
         )
         home = read("index.html")
-        # 2026-10-14: the market-index Boca label points at the indexed
-        # storefront keeper. Jacksonville and the storefront system cell stay
-        # on the Florida hub.
-        self.assertIn(
-            'href="/storefront-glazier-boca-raton-florida/">Storefront glazier in Boca Raton</a>',
-            home,
-        )
+        # 2026-12-13: the rebuilt homepage's footer block has no Boca Raton,
+        # ES Windows or Euro-Wall product link, so those three pins are
+        # retired. Jacksonville keeps its primary and the storefront link
+        # stays on the Florida hub.
         self.assertIn(
             # 2026-10-24: the owner-confirmed installation/mobilization page
             # is now Jacksonville's primary instead of the statewide fallback.
             'href="/commercial-glazing-jacksonville.html">Commercial glazing contractor in Jacksonville</a>',
             home,
         )
-        self.assertIn('href="/florida-commercial-glazing/"', home)
         self.assertIn(
-            '<a class="sys-cell" href="/florida-commercial-glazing/">',
+            '<a href="/florida-commercial-glazing/">Florida storefront installation</a>',
             home,
         )
         self.assertNotIn(
             'href="/commercial-storefront-installer-florida.html"',
             home,
         )
-        self.assertIn('href="/es-windows.html"', home)
-        self.assertIn('href="/products/euro-wall/"', home)
         html = read("commercial-storefront-installer-florida.html")
         self.assertIn(
             "What does a commercial storefront installer do in Florida?",

@@ -97,8 +97,8 @@ MUTATIONS = {
     "title": lambda t: sub(t, f"<title>{title_of(t)}</title>",
                            "<title>Glass Company Near Me | ACG</title>"),
     "meta-description": lambda t: sub(
-        t, 'name="description" content="Florida\'s commercial glazing',
-        'name="description" content="Rewritten. Florida\'s commercial glazing'),
+        t, 'name="description" content="American Commercial Glass supplies',
+        'name="description" content="Rewritten. American Commercial Glass supplies'),
     "canonical": lambda t: sub(t, '<link rel="canonical" href="https://acglass.com/"',
                                '<link rel="canonical" href="https://acglass.com/index.html"'),
     "meta-robots": lambda t: sub(
@@ -106,10 +106,10 @@ MUTATIONS = {
         'name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"',
         'name="robots" content="noindex,follow,max-image-preview:large,max-snippet:-1"',
     ),
-    # The H1 is split across spans, so the mutation targets the source markup
-    # rather than the normalized text the extractor produces.
-    "h1": lambda t: sub(t, '<span class="l1">Florida commercial glazing.</span>',
-                        '<span class="l1">Florida\'s best glass company.</span>'),
+    # The H1 is split by line-break tags, so the mutation targets the source
+    # markup rather than the normalized text the extractor produces.
+    "h1": lambda t: sub(t, '<h1>American<br>Commercial<wbr> Glass</h1>',
+                        '<h1>Florida\'s best<br>glass<wbr> company</h1>'),
     "og:title": lambda t: sub(t, 'property="og:title" content="Commercial',
                               'property="og:title" content="Rewritten Commercial'),
     "og:url": lambda t: sub(t, 'property="og:url" content="https://acglass.com/"',
@@ -190,7 +190,7 @@ class PositiveTests(unittest.TestCase):
 
     def test_contextual_nav_plus_in_page_anchor_passes(self):
         new = sub(HOME, "</body>", f"{CONTEXTUAL_NAV}</body>")
-        new = sub(new, '<a class="hero-work" href="#work">', '<a href="#markets-followup">Markets</a><a class="hero-work" href="#work">')
+        new = sub(new, '<a class="explore" href="#divisions"', '<a href="#markets-followup">Markets</a><a class="explore" href="#divisions"')
         failures, _ = diff(HOME, new)
         self.assertEqual({}, failures)
 
