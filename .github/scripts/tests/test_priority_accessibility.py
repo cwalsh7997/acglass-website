@@ -59,6 +59,7 @@ LANDMARK_ONLY_PAGES = (
 # 2026-11-22: rebaselined for the site-wide ownership wording update. Only the changed digests were replaced; counts and all other fragments are unchanged.
 LANDMARK_ONLY_FINGERPRINTS = {
     "impact-windows-doors.html": {
+        # hrefs and visible rebaselined 2026-12-14 (menu and footer relink to the rebuilt hubs): only link targets in the shared menu and footer changed, plus three added footer links; every other fingerprint is unchanged (verified against 0dd57120e).
         # head rebaselined 2026-10-01 (interior redesign): legacy stylesheet links and <style>
         # blocks swapped for acg-arch-interior.css; head is otherwise identical (verified by
         # stripping stylesheet links/style blocks from both versions). Other digests unchanged.
@@ -78,15 +79,16 @@ LANDMARK_ONLY_FINGERPRINTS = {
         # hrefs rebaselined 2026-10-21 with the #380 /send-plans.html link above.
         # hrefs rebaselined 2026-10-26: footer Gulfside Twelve link now points at
         # /case-study-gulfside-twelve.html. head, jsonld, scripts, visible unchanged.
-        "hrefs": "94f69120af54baddefa51bc265353eb602571e6dfc52d1eadbfa0a0a4fd57fc1",
+        "hrefs": "31d29dd742126d3067e997492c12aa4901179ffbd088e951f94bcb9ab62a2909",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
         # visible rebaselined 2026-10-21 with the #380 hurricane-glass section and Haines City wording.
         # visible rebaselined 2026-10-26: H2 "Authorized on the impact windows & doors"
         # became "Installed on the ...". head, jsonld, scripts, and hrefs unchanged.
-        "visible": "d81d3359c5ab63bed0f71a175bb071b0541bce032845b804c4c14f8be8ebc17f",
+        "visible": "5561ebe649e2630e05fa0df739e9fec5ea926a9cd8e155a7f595ade9ba4b2d98",
     },
     "multi-slide-bifold-doors.html": {
+        # hrefs and visible rebaselined 2026-12-14 (menu and footer relink to the rebuilt hubs): only link targets in the shared menu and footer changed, plus three added footer links; every other fingerprint is unchanged (verified against 0dd57120e).
         # Rebaselined 2026-08-27 (second pass, first-party authorization sweep):
         # "Authorized Euro-Wall ..." removed from the Service JSON-LD
         # description in <head>, the "Authorized on the ..." H2 became
@@ -112,12 +114,13 @@ LANDMARK_ONLY_FINGERPRINTS = {
         # visible are unchanged.
         # hrefs rebaselined 2026-10-26: footer Gulfside Twelve link now points at
         # /case-study-gulfside-twelve.html. Other digests unchanged.
-        "hrefs": "e02519b9936714570fadfb9b84add04dcdd1050c26307c8614e080e027c90408",
+        "hrefs": "9cc675c57cc515948df23eb2ee58351426b3a9d3ce402ccd480c561de946c40e",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
-        "visible": "e91c491d625f5f48b9128aed5042199391bf22d261fe7bb2488ee21ff7d69336",
+        "visible": "4ec2f5b36852ca16823e3adbec3039fbd759cf21330c845c5adcbcc99489738f",
     },
     "privacy-policy.html": {
+        # hrefs and visible rebaselined 2026-12-14 (menu and footer relink to the rebuilt hubs): only link targets in the shared menu and footer changed, plus three added footer links; every other fingerprint is unchanged (verified against 0dd57120e).
         # head rebaselined 2026-10-01 (interior redesign): legacy stylesheet links and <style>
         # blocks swapped for acg-arch-interior.css; head is otherwise identical (verified by
         # stripping stylesheet links/style blocks from both versions). Other digests unchanged.
@@ -128,12 +131,13 @@ LANDMARK_ONLY_FINGERPRINTS = {
         "scripts": "963eafbfa8513bd14dfad0f3f38c1e891acdd0d9368ba988c5b9d63bd73d936a",
         # hrefs rebaselined 2026-10-26: footer Gulfside Twelve link now points at
         # /case-study-gulfside-twelve.html. Other digests unchanged.
-        "hrefs": "066d237b8d2b17c1c455b0cdc11889a7d8d23535f38c2f806fbeffd7f939b52a",
+        "hrefs": "03dd1fd1ac98480eae6acf6c19da6e369201459aa7011f99c4f85c8be39c1d03",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
-        "visible": "795456e87e4ba074a5f0850b003699de88dfee8f675e1253aa3fa981bd43ff57",
+        "visible": "e030576a13a4c59efb93a5f43d7f8bab9ed067c933ad9e917fb53015e381acc8",
     },
     "terms-of-use.html": {
+        # hrefs and visible rebaselined 2026-12-14 (menu and footer relink to the rebuilt hubs): only link targets in the shared menu and footer changed, plus three added footer links; every other fingerprint is unchanged (verified against 0dd57120e).
         # head rebaselined 2026-10-01 (interior redesign): legacy stylesheet links and <style>
         # blocks swapped for acg-arch-interior.css; head is otherwise identical (verified by
         # stripping stylesheet links/style blocks from both versions). Other digests unchanged.
@@ -144,10 +148,10 @@ LANDMARK_ONLY_FINGERPRINTS = {
         "scripts": "c735be55b3414e20be6f2949383558c7575e0b36b1fe63a6b969eef2e30401a0",
         # hrefs rebaselined 2026-10-26: footer Gulfside Twelve link now points at
         # /case-study-gulfside-twelve.html. Other digests unchanged.
-        "hrefs": "066d237b8d2b17c1c455b0cdc11889a7d8d23535f38c2f806fbeffd7f939b52a",
+        "hrefs": "03dd1fd1ac98480eae6acf6c19da6e369201459aa7011f99c4f85c8be39c1d03",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
-        "visible": "4395fad0c4d574413f86f860d17d594188e1d2d718692058b0d1e6cd82af1da8",
+        "visible": "56da800bd2eb54d8c08140d427f5170165aa01e0c31b8ad742979c7e0d9454a9",
     },
 }
 
