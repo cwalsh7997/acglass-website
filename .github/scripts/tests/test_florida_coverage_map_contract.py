@@ -18,7 +18,7 @@ EXPECTED_REFERENCE_COUNTS = {
     # 2026-09-27: twitter:image mirrors the existing og:image map URL.
     "press.html": 2,
     "procore-integrated-glazing-subcontractor.html": 2,
-    "projects/index.html": 2,
+    # 2026-12-13: the rebuilt projects/index.html does not use the map.
     "tgp-fire-rated-glass-installer.html": 2,
 }
 FORBIDDEN_COVERAGE_LABEL = re.compile(

@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Walsh;Connor;;;
+FN:Connor Walsh
+ORG:American Commercial Glass\, Inc.
+TITLE:President
+TEL;TYPE=WORK,VOICE:+17724867711
+EMAIL;TYPE=INTERNET,WORK:connor@acglass.com
+URL:https://acglass.com/
+END:VCARD

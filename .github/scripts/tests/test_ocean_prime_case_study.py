@@ -96,7 +96,6 @@ class OceanPrimeCaseStudyTests(unittest.TestCase):
         target = "/ocean-prime-ft-lauderdale.html"
         alias = "/projects/ocean-prime-ft-lauderdale.html"
         for rel in (
-            "index.html",
             "portfolio.html",
             "past-performance.html",
             "services.html",
@@ -106,6 +105,11 @@ class OceanPrimeCaseStudyTests(unittest.TestCase):
             html = _read(rel)
             self.assertIn(f'href="{target}"', html, rel)
             self.assertNotIn(f'href="{alias}"', html, rel)
+        # 2026-12-13: the rebuilt homepage does not link the case study. It
+        # still must not link the noindex alias, in either href form.
+        home = _read("index.html")
+        self.assertNotIn(f'href="{alias}"', home)
+        self.assertNotIn(f'href="{alias.lstrip("/")}"', home)
 
     def test_indexable_pages_do_not_link_the_noindex_alias(self):
         alias = 'href="/projects/ocean-prime-ft-lauderdale.html"'

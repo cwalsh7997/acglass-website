@@ -377,7 +377,6 @@ class KeeperLinkTests(unittest.TestCase):
 
     def test_indexable_hubs_link_the_stuart_storefront_keeper(self):
         for rel in (
-            "index.html",
             "services.html",
             "glazing-contractor-florida.html",
             "commercial-glazing-treasure-coast.html",
@@ -388,6 +387,11 @@ class KeeperLinkTests(unittest.TestCase):
             html = self._read(rel)
             self.assertIn(self.STUART, html, rel)
             self.assertNotIn('href="/stuart/"', html, rel)
+        # 2026-12-13: the rebuilt homepage does not link the Stuart keeper. It
+        # still must not link the noindex /stuart/ root, in either href form.
+        home = self._read("index.html")
+        self.assertNotIn('href="/stuart/"', home)
+        self.assertNotIn('href="stuart/"', home)
 
     def test_office_hub_links_each_indexable_city_keeper(self):
         html = self._read("office-building-glazier-florida/index.html")

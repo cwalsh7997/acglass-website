@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import unittest
 import xml.etree.ElementTree as ET
@@ -20,6 +21,16 @@ ROBOTS_INDEXABLE = "index,follow,max-image-preview:large,max-snippet:-1"
 
 def _read(rel: str) -> str:
     return (REPO_ROOT / rel).read_text(encoding="utf-8")
+
+
+def _site_scripts():
+    for path in sorted(
+        p for ext in ("*.js", "*.mjs", "*.json") for p in REPO_ROOT.rglob(ext)
+    ):
+        rel = path.relative_to(REPO_ROOT)
+        if set(rel.parts) & {".git", "node_modules", ".github"}:
+            continue
+        yield rel, path.read_text(encoding="utf-8", errors="replace")
 
 
 def _lastmods(rel: str) -> dict[str, str]:
@@ -83,15 +94,16 @@ class HeadHygieneTests(unittest.TestCase):
         self.assertEqual(match.group(1), ROBOTS_INDEXABLE)
 
     def test_homepage_og_image_has_alt_width_height(self):
+        # 2026-12-13: the rebuilt homepage shares its Atlantic Fields hero still.
         html = _read("index.html")
         self.assertIn(
-            'property="og:image" content="https://acglass.com/images/hero/gulfside-twelve-twilight.jpg"',
+            'property="og:image" content="https://acglass.com/assets/course.webp"',
             html,
         )
-        self.assertIn('property="og:image:width" content="1200"', html)
-        self.assertIn('property="og:image:height" content="630"', html)
+        self.assertIn('property="og:image:width" content="1920"', html)
+        self.assertIn('property="og:image:height" content="1080"', html)
         self.assertIn(
-            'property="og:image:alt" content="American Commercial Glass - Florida\'s commercial glazing specialists"',
+            'property="og:image:alt" content="On the fairway side of the Golf House, a handwheel raises a glass panel."',
             html,
         )
 
@@ -233,6 +245,11 @@ class PalmBeachNotHvhzTests(unittest.TestCase):
             for phrase in self.FORBIDDEN:
                 if phrase in html:
                     hits.append(f"{rel}: {phrase}")
+        # 2026-12-13: the same phrases are banned in every site script.
+        for rel, script in _site_scripts():
+            for phrase in self.FORBIDDEN:
+                if phrase in script:
+                    hits.append(f"{rel}: {phrase}")
         self.assertEqual(hits, [])
 
     def test_no_paragraph_puts_a_palm_beach_place_inside_hvhz(self):
@@ -339,16 +356,45 @@ class NonHvhzCountyClaimTests(unittest.TestCase):
             yield rel, html
 
     def test_projects_cudjoe_card_does_not_call_monroe_hvhz(self):
-        html = _read("projects/index.html")
-        self.assertNotIn("Monroe County HVHZ", html)
-        self.assertIn("not HVHZ", html)
-        self.assertIn("Florida Product Approval", html)
+        # 2026-12-13: the rebuilt portfolio keeps its project text in
+        # projects/projects.js and one page per project, and none of it uses
+        # the old card's "not HVHZ" and "Florida Product Approval" wording.
+        # Cudjoe Key is in Monroe County, outside the HVHZ, so the claim stays
+        # banned wherever the card's text now lives.
+        for rel in (
+            "projects/index.html",
+            "projects/projects.js",
+            "projects/directory/index.html",
+            "projects/cudjoe-key-fire-station-11/index.html",
+        ):
+            self.assertNotIn("Monroe County HVHZ", _read(rel), rel)
+        # The project page and the card's own record in the script: any
+        # mention of the zone has to read "not HVHZ".
+        script = _read("projects/projects.js")
+        records, _ = json.JSONDecoder().raw_decode(script, script.index("["))
+        card = [r for r in records if r["slug"] == "cudjoe-key-fire-station-11"]
+        self.assertEqual(len(card), 1)
+        for label, text in (
+            (
+                "projects/cudjoe-key-fire-station-11/index.html",
+                _read("projects/cudjoe-key-fire-station-11/index.html"),
+            ),
+            ("projects/projects.js card", json.dumps(card[0], ensure_ascii=False)),
+        ):
+            self.assertNotRegex(text, r"(?i)(?<!not )HVHZ", label)
+            self.assertNotRegex(text, r"(?i)high.{0,8}velocity", label)
 
     def test_indexable_pages_do_not_put_non_hvhz_counties_in_the_hvhz(self):
         hits = []
         for rel, html in self._indexable_html():
             for phrase in self.FORBIDDEN:
                 if phrase in html:
+                    hits.append(f"{rel}: {phrase}")
+        # 2026-12-13: the rebuilt pages render part of their copy from
+        # scripts, so the same phrases are banned in every site script.
+        for rel, script in _site_scripts():
+            for phrase in self.FORBIDDEN:
+                if phrase in script:
                     hits.append(f"{rel}: {phrase}")
         self.assertEqual(hits, [])
 

@@ -282,10 +282,9 @@ def check_robots(results: list[Result]) -> None:
 
 
 def check_stubs(results: list[Result]) -> None:
-    """/eurowall-installer-florida.html and /contact/ must redirect properly."""
+    """/eurowall-installer-florida.html must redirect properly; /contact/ is a real page."""
     stubs = [
         ("/eurowall-installer-florida.html", "/euro-wall-installer-florida.html"),
-        ("/contact/", "/contact.html"),
     ]
     for src, target in stubs:
         html, status, _ = fetch(src)
@@ -311,6 +310,24 @@ def check_stubs(results: list[Result]) -> None:
             f"refresh={has_refresh}, canonical={canon!r}, robots={robots_meta!r}"
         )
         results.append(Result("FAIL", f"Stub integrity {src}", ok, detail))
+
+    # Connor 2026-12-13: /contact/ is the rebuilt site's contact page and no
+    # longer forwards to /contact.html. It must stay a real page: canonical to
+    # itself, indexable, no refresh.
+    html, status, _ = fetch("/contact/")
+    if status != 200:
+        results.append(Result("FAIL", "Page fetch /contact/", False, f"status={status}"))
+        return
+    has_refresh = bool(re.search(r'http-equiv\s*=\s*"refresh"', html, re.IGNORECASE))
+    canon = extract_canonical(html)
+    robots_meta = extract_meta(html, "robots")
+    ok = (
+        not has_refresh
+        and canon == "https://acglass.com/contact/"
+        and "noindex" not in robots_meta.lower()
+    )
+    detail = f"refresh={has_refresh}, canonical={canon!r}, robots={robots_meta!r}"
+    results.append(Result("FAIL", "Real page /contact/", ok, detail))
 
 
 def check_canonical_protocol(results: list[Result]) -> None:

@@ -35,10 +35,12 @@ BASE = "https://acglass.com"
 SM_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
 # Hero LCP asset guarded by the FAIL tier.
-# Homepage hero, updated with the architectural redesign (staged 2026-10-01, Connor-approved before merge):
-# Gulfside Twelve front elevation at dusk. Same checks: asset exists, webp smaller than jpg, <picture> fallback.
-HERO_JPG = "images/projects/gulfside-twelve/aerial-sunset-beach.jpg"
-HERO_WEBP = "images/projects/gulfside-twelve/aerial-sunset-beach.webp"
+# Connor 2026-12-13: the rebuilt homepage opens on a film over two WebP posters,
+# one wide and one for tall phone screens. It ships no JPG, so the JPG fallback
+# checks are retired. Kept: both posters exist, the hero <picture> names both,
+# and no reference into assets/ points at a missing file.
+HERO_WEBP = "assets/course.webp"
+HERO_PORTRAIT_WEBP = "assets/portrait.webp"
 
 # City hubs named as target markets in the indexation audit. Each one must be
 # represented in a child sitemap either directly (self-canonical) or through the
@@ -263,28 +265,18 @@ class Scan:
 # ============================================================
 
 def check_hero(results: list[Result]) -> None:
-    """Homepage LCP image: modern format with a working fallback, plus dims."""
+    """Homepage LCP image: both WebP posters present and wired, plus dims."""
     html = read("index.html")
 
     results.append(
         Result("FAIL", "hero webp exists", exists(HERO_WEBP), HERO_WEBP)
     )
     results.append(
-        Result("FAIL", "hero jpg fallback exists", exists(HERO_JPG), HERO_JPG)
-    )
-
-    if exists(HERO_WEBP) and exists(HERO_JPG):
-        w = os.path.getsize(os.path.join(ROOT, HERO_WEBP))
-        j = os.path.getsize(os.path.join(ROOT, HERO_JPG))
-        pct = (1 - w / j) * 100
-        results.append(
-            Result(
-                "FAIL",
-                "hero webp smaller than jpg",
-                w < j,
-                f"{w:,}B vs {j:,}B ({pct:.1f}% smaller)",
-            )
+        Result(
+            "FAIL", "hero portrait webp exists",
+            exists(HERO_PORTRAIT_WEBP), HERO_PORTRAIT_WEBP,
         )
+    )
 
     pic = re.search(r"<picture>(.*?)</picture>", html, re.S | re.I)
     results.append(Result("FAIL", "hero uses <picture>", bool(pic)))
@@ -293,17 +285,15 @@ def check_hero(results: list[Result]) -> None:
         results.append(
             Result(
                 "FAIL",
-                "hero <source> is image/webp",
-                'type="image/webp"' in inner and HERO_WEBP in inner,
+                "hero <picture> names both webp posters",
+                HERO_WEBP in inner and HERO_PORTRAIT_WEBP in inner,
             )
-        )
-        results.append(
-            Result("FAIL", "hero <img> falls back to jpg", HERO_JPG in inner)
         )
 
     # Every referenced hero asset must be a real file — this is the exact class
-    # of defect (a .webp reference with no .webp on disk) that this guards.
-    hero_refs = [r for r in refs_in(html) if "/images/hero/" in r]
+    # of defect (a .webp reference with no .webp on disk) that this guards. The
+    # hero posters and films live in assets/ now.
+    hero_refs = [r for r in refs_in(html) if r.lstrip("/").startswith("assets/")]
     bad = [r for r in hero_refs if (rel := resolve(r, "index.html")) and not exists(rel)]
     results.append(
         Result("FAIL", "no broken hero asset refs", not bad, ", ".join(bad[:3]))
