@@ -79,7 +79,7 @@ LANDMARK_ONLY_FINGERPRINTS = {
         # hrefs rebaselined 2026-10-21 with the #380 /send-plans.html link above.
         # hrefs rebaselined 2026-10-26: footer Gulfside Twelve link now points at
         # /case-study-gulfside-twelve.html. head, jsonld, scripts, visible unchanged.
-        "hrefs": "31d29dd742126d3067e997492c12aa4901179ffbd088e951f94bcb9ab62a2909",
+        "hrefs": "fa10698c4785ce2f1bb12b76207f03e4c566192749e40260ce74a803dc7ed15c",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
         # visible rebaselined 2026-10-21 with the #380 hurricane-glass section and Haines City wording.
@@ -114,7 +114,7 @@ LANDMARK_ONLY_FINGERPRINTS = {
         # visible are unchanged.
         # hrefs rebaselined 2026-10-26: footer Gulfside Twelve link now points at
         # /case-study-gulfside-twelve.html. Other digests unchanged.
-        "hrefs": "9cc675c57cc515948df23eb2ee58351426b3a9d3ce402ccd480c561de946c40e",
+        "hrefs": "25e8c4d6bc78232f81b2b613efe18169674651cfee1b05af8cd3a7001a8794fd",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
         "visible": "4ec2f5b36852ca16823e3adbec3039fbd759cf21330c845c5adcbcc99489738f",
@@ -131,7 +131,7 @@ LANDMARK_ONLY_FINGERPRINTS = {
         "scripts": "963eafbfa8513bd14dfad0f3f38c1e891acdd0d9368ba988c5b9d63bd73d936a",
         # hrefs rebaselined 2026-10-26: footer Gulfside Twelve link now points at
         # /case-study-gulfside-twelve.html. Other digests unchanged.
-        "hrefs": "03dd1fd1ac98480eae6acf6c19da6e369201459aa7011f99c4f85c8be39c1d03",
+        "hrefs": "1dc5b2b630fbf62709714f1f907bd523bf4089f61240f4ffceff62c5c3172940",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
         "visible": "e030576a13a4c59efb93a5f43d7f8bab9ed067c933ad9e917fb53015e381acc8",
@@ -148,7 +148,7 @@ LANDMARK_ONLY_FINGERPRINTS = {
         "scripts": "c735be55b3414e20be6f2949383558c7575e0b36b1fe63a6b969eef2e30401a0",
         # hrefs rebaselined 2026-10-26: footer Gulfside Twelve link now points at
         # /case-study-gulfside-twelve.html. Other digests unchanged.
-        "hrefs": "03dd1fd1ac98480eae6acf6c19da6e369201459aa7011f99c4f85c8be39c1d03",
+        "hrefs": "1dc5b2b630fbf62709714f1f907bd523bf4089f61240f4ffceff62c5c3172940",
         # visible rebaselined 2026-10-01: sitewide footer line "Led by Rielly Walsh, CEO and majority owner." added; nothing else changed.
         # visible rebaselined 2026-10-02: footer WBENC line now "WBENC-certified" (Connor confirmed certification).
         "visible": "56da800bd2eb54d8c08140d427f5170165aa01e0c31b8ad742979c7e0d9454a9",

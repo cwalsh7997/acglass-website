@@ -42,8 +42,8 @@ FONT = ROOT / "fonts" / "inter-variable-latin.woff2"
 # 2026-11-22: rebaselined for the site-wide ownership wording update. Only the changed digests were replaced; counts and all other fragments are unchanged.
 PROTECTED_HASHES = {
     # anchors and body rebaselined 2026-12-14 (menu and footer relink to the rebuilt hubs): only link targets in the shared menu and footer changed, plus three added footer links; every other fingerprint is unchanged (verified against 0dd57120e).
-    "anchors": "2eceeee922bc17ff9b2daba009f83db8ac160e9d69ec5428a5c2dcd56fc9e6cf",
-    "body": "2a27a3a17aaeb519f8efcaa846bf0acc6d19e7f4745e5420a5c5e46da943aeeb",
+    "anchors": "48c8dbac96848639abbaf5dbe98c08b17111d48e060003332854caa951d89459",
+    "body": "094615ac1c02a71cf1409dffca423260ba20db921ae11bfee9aa2687a7d3e7e7",
     "forms": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "images": "59ccfef5b2b2882acbcdc80aa4bbeb2a4d6c8f3309ce23d3ca6a02fb909baeba",
     "jsonld": "cf8be9f3f9f118b8ed4260510f3920e4c3a9f3c8c2dff3d7624bbfe7d9097170",

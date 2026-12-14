@@ -20,16 +20,20 @@ MENU = {
     "/services.html": "/systems/",
     "/about.html": "/about/",
     "/qualifications.html": "/qualifications/",
-    "/resources.html": "/resources/",
 }
-FOOTER = dict(MENU, **{
+# The menu's Resources item stays on /resources.html: that page is the only link path to
+# ten older guides. The footer's "Technical resources" goes to the rebuilt /resources/.
+FOOTER = {
+    "/portfolio.html": "/projects/",
+    "/about.html": "/about/",
+    "/qualifications.html": "/qualifications/",
+    "/resources.html": "/resources/",
     "/atlantic-fields-golf-house.html": "/projects/atlantic-fields/",
     "/case-study-gulfside-twelve.html": "/projects/gulfside-twelve/",
     "/eau-palm-beach-resort.html": "/projects/eau-palm-beach-resort-spa/",
     "/cudjoe-key-fire-station.html": "/projects/cudjoe-key-fire-station-11/",
     "/case-study-haines-city-eoc.html": "/projects/haines-city-eoc/",
-})
-del FOOTER["/services.html"]  # the footer has no services hub link
+}
 ANCHOR = '<a href="/government-public-sector-glazing.html">Government &amp; public sector</a>'
 ADDED = ('<a href="/federal/">Federal Division</a>'
          '<a href="/private/">Private Division</a>'
