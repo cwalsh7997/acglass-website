@@ -24,7 +24,9 @@ def _read(rel: str) -> str:
 
 
 def _site_scripts():
-    for path in sorted(REPO_ROOT.rglob("*.js")):
+    for path in sorted(
+        p for ext in ("*.js", "*.mjs", "*.json") for p in REPO_ROOT.rglob(ext)
+    ):
         rel = path.relative_to(REPO_ROOT)
         if set(rel.parts) & {".git", "node_modules", ".github"}:
             continue
@@ -379,8 +381,8 @@ class NonHvhzCountyClaimTests(unittest.TestCase):
             ),
             ("projects/projects.js card", json.dumps(card[0], ensure_ascii=False)),
         ):
-            self.assertNotRegex(text, r"(?<!not )HVHZ", label)
-            self.assertNotRegex(text, r"(?i)high[- ]velocity", label)
+            self.assertNotRegex(text, r"(?i)(?<!not )HVHZ", label)
+            self.assertNotRegex(text, r"(?i)high.{0,8}velocity", label)
 
     def test_indexable_pages_do_not_put_non_hvhz_counties_in_the_hvhz(self):
         hits = []

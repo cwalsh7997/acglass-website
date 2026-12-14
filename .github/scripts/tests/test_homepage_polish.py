@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import unittest
 from pathlib import Path
@@ -13,6 +14,13 @@ HOME = (ROOT / "index.html").read_text(encoding="utf-8")
 # 2026-12-13: the rebuilt homepage keeps its systems carousel text here.
 SYSTEMS = (ROOT / "systems.js").read_text(encoding="utf-8")
 CSS = (ROOT / "css" / "acg-architectural.css").read_text(encoding="utf-8")
+
+
+def _ocean_prime_record(rel: str) -> str:
+    script = (ROOT / rel).read_text(encoding="utf-8")
+    records, _ = json.JSONDecoder().raw_decode(script, script.index("["))
+    (record,) = [r for r in records if r["name"] == "Ocean Prime"]
+    return json.dumps(record, ensure_ascii=False)
 
 
 def _visible(html: str) -> str:
@@ -27,7 +35,13 @@ class HomepagePolishTests(unittest.TestCase):
         self.assertNotIn('href="/projects/ocean-prime-ft-lauderdale.html"', HOME)
         self.assertNotIn('href="projects/ocean-prime-ft-lauderdale.html"', HOME)
         self.assertIn("one Euro-Wall opening", SYSTEMS)
-        for source in (HOME, SYSTEMS):
+        for source in (
+            HOME,
+            SYSTEMS,
+            (ROOT / "projects/ocean-prime/index.html").read_text(encoding="utf-8"),
+            _ocean_prime_record("projects/projects.js"),
+            _ocean_prime_record("private/work.js"),
+        ):
             self.assertNotIn("full façade", source)
             self.assertNotIn("full facade package", source.lower())
 
@@ -66,18 +80,21 @@ class HomepagePolishTests(unittest.TestCase):
         self.assertEqual(1, hero.count('class="invite"'))
         self.assertIn('<a class="invite" href="contact/">', hero)
         self.assertNotIn('class="btn btn-ghost"', hero)
+        # The bid button is not repeated further down the page.
+        self.assertEqual(1, HOME.count('class="invite"'))
 
     def test_social_description_is_florida_gc_not_federal_lead(self):
-        # 2026-12-13: the rebuilt homepage carries one share description, the
-        # same text as its meta description, and no twitter:description tag.
+        # 2026-12-13: the rebuilt homepage carries one share description: the
+        # meta description, og:description and twitter:description all match.
         og = re.search(
             r'property="og:description"[^>]*content="([^"]*)"', HOME
         ).group(1)
         meta = re.search(r'name="description"[^>]*content="([^"]*)"', HOME).group(1)
         self.assertEqual(og, meta)
-        tw = re.search(r'name="twitter:description"[^>]*content="([^"]*)"', HOME)
-        if tw:
-            self.assertEqual(og, tw.group(1))
+        tw = re.search(
+            r'name="twitter:description"[^>]*content="([^"]*)"', HOME
+        ).group(1)
+        self.assertEqual(og, tw)
         self.assertNotIn("Federal-ready", og)
         self.assertNotIn("SAM.gov", og)
 
