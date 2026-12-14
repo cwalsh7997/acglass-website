@@ -1,0 +1,109 @@
+/* The photograph and project caption read as one spread. */
+:root{--night:#07192d;--paper:#f7f8f6;--muted:#466076;--soft:#c6d4df;--project-gap:clamp(38px,5.8vw,114px)}
+body{background:var(--paper);color:var(--ink)}
+.head,footer,.legend{background:var(--night);color:white}
+.head nav,.downloads,.continuation,.second figcaption{display:flex;align-items:center}
+.head nav{gap:clamp(18px,2.5vw,60px);white-space:nowrap;font-weight:520;font-size:clamp(.99rem,1.08vw,1.5rem)}
+.head nav a:hover,.next:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.head .navtoggle{display:flex;min-width:44px;justify-content:center}
+.head .navtoggle span{display:none}
+.head nav .invite{border-bottom:1px solid #ffffff98}
+.head nav .invite:hover{border-color:transparent}
+.photograph{display:block;overflow:hidden;background:#06192d}
+.photograph img{display:block;object-fit:cover;width:100%}
+.photograph:focus-visible{outline-offset:-5px}
+.leadPhoto .photograph img{height:min(56vw,65svh);object-position:var(--point)}
+.leadPhoto.compact .photograph img{height:min(57vw,59svh)}
+.legend{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,1fr);gap:24px;align-items:end;padding:clamp(27px,3.2vw,75px) var(--pad)}
+.legend h1,.next strong{font:400 clamp(2.62rem,4.6vw,6.4rem)/1.03 var(--project-face);letter-spacing:-.029em;text-wrap:balance;overflow-wrap:anywhere}
+.legend p{display:flex;flex-wrap:wrap;align-items:center;gap:.16em 1em;font-size:clamp(1rem,1.23vw,1.7rem);color:var(--soft);margin-top:.6em}
+.legend p span{display:flex;align-items:center;gap:1em}
+.legend p span:before{content:'';height:1em;width:1px;transform:skew(-19deg);background:currentColor}
+.downloads{justify-content:flex-end;flex-wrap:wrap;gap:3px clamp(18px,2vw,50px)}
+.downloads a,.continuation .u,.second figcaption a{font-size:clamp(1rem,1.14vw,1.45rem)}
+#scope{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(200px,.8fr);gap:var(--project-gap);padding:var(--project-gap) var(--pad);align-items:start}
+.statement h2{font-weight:480;letter-spacing:-.028em;line-height:1.13;font-size:clamp(2rem,3.05vw,5.25rem);text-wrap:balance}
+.statement p{font-size:clamp(1.18rem,1.48vw,2.06rem);max-width:49ch;line-height:1.5;margin-top:.88em;color:#294257}
+dl{display:grid;gap:1em;font-size:clamp(1rem,1.15vw,1.62rem)}
+dl div{padding-top:1em;border-top:1px solid #adbfca}
+dt{font-size:clamp(.935rem,1vw,1.5rem);font-weight:430;color:var(--muted)}
+dd{font-weight:510;padding-top:.35em}
+dd ul{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1.3em;list-style:none;margin:0;padding:0}
+dd li a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:#6c8598}
+dd li a:hover{color:#962031;text-decoration-color:currentColor}
+.paired{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.paired #scope{display:flex;flex-direction:column;gap:clamp(32px,4vw,92px);justify-content:center}
+.paired dl{width:100%}
+.paired .second{display:flex;flex-direction:column}
+.paired .second .photograph{flex:1;display:flex;align-items:center;background:transparent}
+.paired .second img{max-height:82svh;object-position:50% 45%}
+.second figcaption{padding:clamp(17px,1.5vw,33px) var(--pad);gap:6px 21px;flex-wrap:wrap;justify-content:space-between;font-size:clamp(1rem,1.18vw,1.64rem);color:var(--muted)}
+.paired .second figcaption{padding-left:0}
+.second figcaption a{color:var(--ink)}
+.wide .second img{max-height:80svh}
+.continuation{padding:clamp(34px,3.8vw,83px) var(--pad);justify-content:space-between;gap:26px;border-top:1px solid #afc0cb}
+.continuation .u{flex:none}
+.next{display:grid;align-content:start;gap:10px;min-width:0}
+.next span{color:var(--muted);font-size:clamp(1rem,1.14vw,1.4rem)}
+.next strong{font-size:clamp(2.1rem,3.48vw,5.4rem)}
+footer .footnote a{display:inline-flex;align-items:center;min-height:44px}
+.footnote a:last-child{margin-left:auto}
+@media(max-width:960px){
+ .head .lockup span{display:none}
+ .legend{grid-template-columns:100%;gap:13px}
+ .downloads{justify-content:flex-start}
+ #scope{gap:36px}
+ .paired{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+ .paired .second figcaption{padding-block:14px}
+}
+@media(max-width:720px){
+ .head .division{display:none}
+ .head .navtoggle{min-width:44px}
+ .head nav{gap:clamp(13px,4vw,26px)}
+ .head .navtoggle span{display:inline}
+ .leadPhoto .photograph img,.leadPhoto.compact .photograph img{height:min(85vw,61svh);min-height:245px}
+ .legend h1{font-size:clamp(2.28rem,9.15vw,4rem)}
+ .legend{padding-block:25px 22px;gap:10px}
+ .legend p{font-size:1rem;gap:.15em .65em}
+ .legend p span{gap:.65em}
+ .downloads{gap:0 21px}
+ .downloads .u{font-size:1rem}
+ .paired{display:block}
+ #scope,.paired #scope{display:grid;grid-template-columns:100%;gap:29px}
+ .statement h2{font-size:clamp(1.83rem,6.9vw,2.8rem)}
+ .statement p{font-size:clamp(1.08rem,4.2vw,1.25rem)}
+ .second figcaption,.paired .second figcaption{padding:18px var(--pad);font-size:1rem}
+ .second figcaption{align-items:baseline}
+ .paired .second img{max-height:none}
+ .continuation{align-items:start;flex-direction:column;gap:14px}
+ .next strong{font-size:clamp(1.8rem,7.4vw,3rem)}
+ .footnote a:last-child{margin:0}
+}
+@media(max-width:415px){
+ .head .navtoggle span{display:none}
+ .head nav{font-size:.935rem;gap:13px}
+ .head .navtoggle{margin-right:-8px}
+}
+@media(max-width:350px){
+ .head nav{gap:10px}
+ .head .lockup img{width:62px}
+ .downloads{gap:0 15px}
+ .downloads .u{font-size:.96rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .leadPhoto img{animation:caseLook 2.3s var(--out) both}
+ .legend>div{animation:caseTitle .58s var(--out) both}
+ .legend .downloads{animation-delay:.09s}
+ @keyframes caseLook{from{opacity:.73;transform:scale(1.045)}}
+ @keyframes caseTitle{from{opacity:0;transform:translateY(9px)}}
+}
+@media print{
+ :root{--pad:0;--project-gap:18pt}
+ .head,footer,.continuation,.second,.downloads,dialog,.skip{display:none!important}
+ .legend{color:#07192d;background:white;padding-block:22pt 8pt}
+ .legend h1{font-size:34pt}.legend p{color:#243d51}
+ .leadPhoto img{height:auto!important;max-height:43vh;object-fit:contain}
+ .paired{display:block}
+ #scope,.paired #scope{display:grid;grid-template-columns:1.3fr 1fr;gap:24pt}
+ .statement p{font-size:12pt}.statement h2{font-size:19pt}dd li a{min-height:24pt}
+}
