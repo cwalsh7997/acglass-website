@@ -15,6 +15,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 WRITE = "--write" in sys.argv
 IMG = re.compile(r'<img src="(\.\./photos/([a-z0-9-]+)\.webp)" width="(\d+)" height="(\d+)" fetchpriority="high"(?! srcset)')
+# Up to 720px wide the photo box is taller than the photo (case.css), so the cover crop draws it about 1.3 times wider than the screen.
+SIZES = "(max-width: 720px) 130vw, 100vw"
 pages = made = 0
 for page in sorted(ROOT.glob("projects/*/index.html")):
     old = page.read_bytes().decode("utf-8")
@@ -35,7 +37,7 @@ for page in sorted(ROOT.glob("projects/*/index.html")):
             made += 1
         parts.append(f"../photos/{name}-{w}.webp {w}w")
     parts.append(f"{src} {width}w")
-    new = IMG.sub(lambda m: m.group(0) + f' srcset="{", ".join(parts)}" sizes="100vw"', old)
+    new = IMG.sub(lambda m: m.group(0) + f' srcset="{", ".join(parts)}" sizes="{SIZES}"', old)
     pages += 1
     if WRITE:
         page.write_bytes(new.encode("utf-8"))
