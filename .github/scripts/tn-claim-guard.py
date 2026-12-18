@@ -77,8 +77,10 @@ REFERENCE_GROUP_MEMBERSHIP_SHA256 = {
         "e7ad57bd7bda2eaab05c22ccb53a8cf866ba0a1afaa19a46e32dd7312cffc326",
     "technical_or_market_review":
         "d1aa795e80fd3b2eca25ae37b60bd039ae14623e5b7f9252e13f276e7e60ba59",
+    # 2026-12-18: the two government pages lost their Tennessee licence
+    # disclaimer ("We install in Florida" instead) and left this group.
     "license_disclaimer_link_review":
-        "405732c30e3647e2d39c05334363acfe5f9e7ccc42e87b282392549b340a52c3",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "source_controlled_project_claim":
         "93adb24c5b616a2cb68ef72cf972f080b4180c009a76565266eae672e068617a",
     "outside_edge_redirect_source":
