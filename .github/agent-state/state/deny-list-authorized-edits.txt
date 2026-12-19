@@ -42,5 +42,5 @@ taa-baba-buy-american-act-glazing.html 3fdf4c5318035142a3fc5c13680ab55a8a6acc3c0
 # UFC blog post and the federal reference page; the government page safety-plan line
 # cites USACE EM 385-1-1. No Buy American, TAA, BABA, ownership or WBE text changed.
 blog/ufc-glazing-vs-florida-noa.html 7c91ad838873ead1635a169c9b7dedd5b2e7b887dddd445f859558370f27f91f
-florida-federal-glazing-reference.html 4452cbd109a03784b3ff0c90563401c64d3d2ccd510c9fe0ba69e8b454c2c9e9
-government-glazing-contractor-florida.html 4fadcd82f2f141eaac9a224f7efdace2c4cd95ff4a9525d631f3fb6e3764a451
+florida-federal-glazing-reference.html 7ec6f4c95254f36ff9bbc9a082ef47f889879ccef3e03ef8435bda0837a35183
+government-glazing-contractor-florida.html 120008cf904dfaa2887d456ceeba6f701384d4884da8d460b9997849fcc09322
