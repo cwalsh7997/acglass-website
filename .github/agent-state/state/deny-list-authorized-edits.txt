@@ -23,12 +23,19 @@
 
 # Authorised 2026-11-22. Connor's OK for the site-wide ownership wording update only
 # (footer and ownership lines). No Buy American, TAA or BABA text changed on these pages.
-at-fp-blast-rated-glazing-florida.html 97d378d6dafece258ccb3ebcfc4f4d98d8a583b31af5366c8ca2b23e73a540e5
 blog/ufc-glazing-vs-florida-noa.html 1579ee179bfe578c60376a48a686037b8cb097e157672644758b40f83bad82ea
-davis-bacon-miller-act-glazing-subcontractor.html a5a365f8f278ae6df2ceae3fb33b517e2d3ff2aa69b3ce23dcd5cf7e55623696
 florida-federal-glazing-reference.html 55e08e1f1d489d8c52a51fc54a2b355f497c23be6b34a36af93e2662573e08d1
-government-glazing-contractor-florida.html 1b28851a7120dc6df9201ca78909d18c6150a68c028c5a7db0f477f2ab74900b
-government-public-sector-glazing.html 1728ab72d46d056ee6948105b539baaf83ab6a65d298921c82c117db0d16c859
 services.html 20b08f8cc6aaf098ee040129a42f978eb199630aa3030cb66c0e60709e14da41
-taa-baba-buy-american-act-glazing.html 02b9bd082566b7e61dc7bf8a1831e395c0251e930f025afab852c44caa1ee0fe
 tools/bid-day-glazing-checker.html 25581bfa2efb8cf832a01c6bf4b753e236bd31558d874dd0d31988ce9ddfa270
+
+# Authorised 2026-12-18. Connor answered "yes proceed with A" (ship the held federal
+# fixes on these five pages). Changes: current UFC 4-010-01 title and Section 5-11 / 5-2
+# content with the WBDG source; "We meet Davis-Bacon requirements"; "TAA-compliant",
+# "Miller Act bonds" and "EM 385-1-1 conversant" removed in favour of checking the
+# contract sourcing clause; one fixed 48-hour line removed; Tennessee licence lines
+# become "We install in Florida". Ownership and WBE wording not touched.
+at-fp-blast-rated-glazing-florida.html 42fa74cdd3339632a75326e3e9594dbe45a180708f64cd27743fff32d773b199
+davis-bacon-miller-act-glazing-subcontractor.html 5925baace92ab0c2165dbe55fb218a8bca73958f6ee0b460957d7a173443381c
+government-glazing-contractor-florida.html dde1d1137971d15408d3ec425e61d487b4ee391f8f5d5f53525460039f5b29ac
+government-public-sector-glazing.html 8d0f868ef7934c4d5a4f4d2002a0f59267383beffd1c8a428f5551441952d062
+taa-baba-buy-american-act-glazing.html 3fdf4c5318035142a3fc5c13680ab55a8a6acc3c0ef97b8d988b39c396f3b687
