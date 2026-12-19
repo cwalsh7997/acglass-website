@@ -23,8 +23,6 @@
 
 # Authorised 2026-11-22. Connor's OK for the site-wide ownership wording update only
 # (footer and ownership lines). No Buy American, TAA or BABA text changed on these pages.
-blog/ufc-glazing-vs-florida-noa.html 1579ee179bfe578c60376a48a686037b8cb097e157672644758b40f83bad82ea
-florida-federal-glazing-reference.html 55e08e1f1d489d8c52a51fc54a2b355f497c23be6b34a36af93e2662573e08d1
 services.html 20b08f8cc6aaf098ee040129a42f978eb199630aa3030cb66c0e60709e14da41
 tools/bid-day-glazing-checker.html 25581bfa2efb8cf832a01c6bf4b753e236bd31558d874dd0d31988ce9ddfa270
 
@@ -36,6 +34,13 @@ tools/bid-day-glazing-checker.html 25581bfa2efb8cf832a01c6bf4b753e236bd31558d874
 # become "We install in Florida". Ownership and WBE wording not touched.
 at-fp-blast-rated-glazing-florida.html 849c85a3316faf977e63c2ac776780bcfbe07dcdf75d34ca59c8c7de1998948c
 davis-bacon-miller-act-glazing-subcontractor.html 5925baace92ab0c2165dbe55fb218a8bca73958f6ee0b460957d7a173443381c
-government-glazing-contractor-florida.html dde1d1137971d15408d3ec425e61d487b4ee391f8f5d5f53525460039f5b29ac
 government-public-sector-glazing.html 8d0f868ef7934c4d5a4f4d2002a0f59267383beffd1c8a428f5551441952d062
 taa-baba-buy-american-act-glazing.html 3fdf4c5318035142a3fc5c13680ab55a8a6acc3c0ef97b8d988b39c396f3b687
+
+# Authorised 2026-12-19. Connor chose "Fix all, keep EM 385" for the last three
+# outdated federal spots: current UFC 4-010-01 title and Sections 5-2 / 5-11 on the
+# UFC blog post and the federal reference page; the government page safety-plan line
+# cites USACE EM 385-1-1. No Buy American, TAA, BABA, ownership or WBE text changed.
+blog/ufc-glazing-vs-florida-noa.html 7c91ad838873ead1635a169c9b7dedd5b2e7b887dddd445f859558370f27f91f
+florida-federal-glazing-reference.html 4452cbd109a03784b3ff0c90563401c64d3d2ccd510c9fe0ba69e8b454c2c9e9
+government-glazing-contractor-florida.html 4fadcd82f2f141eaac9a224f7efdace2c4cd95ff4a9525d631f3fb6e3764a451
