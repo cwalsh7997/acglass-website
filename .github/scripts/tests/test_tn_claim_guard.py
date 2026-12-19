@@ -210,11 +210,13 @@ class ReferenceInventoryTests(unittest.TestCase):
                 # redirect stub and drafts/ left the public site.
                 # 2026-12-14: carried onto the rebuilt site, where main already counted 136: the same two sources leave, 136 to 134,
                 # outside discovery 61 to 59, and 132 to 130 without the recorded edge sources.
-                "document_sources": 134,
+                # 2026-12-18 (Connor's go on the federal page fixes): the two government pages no longer carry a Tennessee
+                # token, 134 to 132, outside discovery 59 to 57, and 130 to 128 without the recorded edge sources.
+                "document_sources": 132,
                 "path_or_title_discovery": 75,
-                "outside_discovery": 59,
+                "outside_discovery": 57,
                 "known_edge_301_sources": 4,
-                "document_sources_excluding_recorded_edge_sources": 130,
+                "document_sources_excluding_recorded_edge_sources": 128,
                 "excluded_non_page_fragments": 1,
             },
         )
@@ -229,7 +231,7 @@ class ReferenceInventoryTests(unittest.TestCase):
                 "mixed_claim_review": 1,
                 "biography_only": 35,
                 "technical_or_market_review": 8,
-                "license_disclaimer_link_review": 2,
+                "license_disclaimer_link_review": 0,
                 "source_controlled_project_claim": 1,
                 "outside_edge_redirect_source": 2,
             },
