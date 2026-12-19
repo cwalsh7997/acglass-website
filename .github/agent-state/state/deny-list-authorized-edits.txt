@@ -34,7 +34,7 @@ tools/bid-day-glazing-checker.html 25581bfa2efb8cf832a01c6bf4b753e236bd31558d874
 # "Miller Act bonds" and "EM 385-1-1 conversant" removed in favour of checking the
 # contract sourcing clause; one fixed 48-hour line removed; Tennessee licence lines
 # become "We install in Florida". Ownership and WBE wording not touched.
-at-fp-blast-rated-glazing-florida.html 42fa74cdd3339632a75326e3e9594dbe45a180708f64cd27743fff32d773b199
+at-fp-blast-rated-glazing-florida.html 849c85a3316faf977e63c2ac776780bcfbe07dcdf75d34ca59c8c7de1998948c
 davis-bacon-miller-act-glazing-subcontractor.html 5925baace92ab0c2165dbe55fb218a8bca73958f6ee0b460957d7a173443381c
 government-glazing-contractor-florida.html dde1d1137971d15408d3ec425e61d487b4ee391f8f5d5f53525460039f5b29ac
 government-public-sector-glazing.html 8d0f868ef7934c4d5a4f4d2002a0f59267383beffd1c8a428f5551441952d062
