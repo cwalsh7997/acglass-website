@@ -6,7 +6,7 @@
   "license": "FL CGC #1531993",
   "company": "American Commercial Glass",
   "cta": "/send-plans.html",
-  "ufcEditionStamp": "UFC 4-010-01 Jul 2 2026 digital WBDG",
+  "ufcEditionStamp": "UFC 4-010-01 Sep 30 2026 digital WBDG",
   "widgets": {
     "occupancy": {
       "id": "occupancy",
@@ -16,11 +16,11 @@
       "options": [
         {
           "id": "dod",
-          "label": "DoD UFC 4-010-01 Jul 2 2026 digital",
-          "shortLabel": "DoD UFC 4-010-01 Jul 2 2026 digital §5-11",
+          "label": "DoD UFC 4-010-01 Sep 30 2026 digital",
+          "shortLabel": "DoD UFC 4-010-01 Sep 30 2026 digital §5-11",
           "detail": "§5-11 / WBDG. Glazing is §5-11, not Standard 10.",
           "floorChecks": [
-            "Confirm UFC 4-010-01 dated Jul 2 2026 on T-001 or Division 01. Price that stamp.",
+            "Confirm the UFC 4-010-01 edition date on T-001 or Division 01. Price that stamp.",
             "Glazing floor is §5-11, not cancelled C3 Standard 10.",
             "Commentary: minimize hazardous fragments. Not designed for blast resistance.",
             "Glass floor: min 1/4 in laminated or polycarbonate, or two 1/8 in plies + 0.030 in PVB. Cite §5-11.1.",
