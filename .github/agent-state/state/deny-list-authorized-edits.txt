@@ -48,4 +48,4 @@ government-glazing-contractor-florida.html 120008cf904dfaa2887d456ceeba6f701384d
 # stairwells and vestibules, Section 5-1.1.2.1 no size threshold. No Buy American, TAA,
 # BABA, ownership or WBE text changed.
 blog/ufc-glazing-vs-florida-noa.html def0055d932cefc11f4dee313de73c904474d58e8f12e11d2e73777447b00b95
-tools/bid-day-glazing-checker.html 264b7c88afd0a2b31cf05135e3f495a346e6bd725bfc8f6e4c1d9a309bcf2da7
+tools/bid-day-glazing-checker.html 7420bb8a06151320b8f7ea415bfec4d0692a59e25984e665dabb9c63a48c9d72
