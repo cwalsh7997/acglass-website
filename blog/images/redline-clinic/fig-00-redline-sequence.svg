@@ -73,5 +73,5 @@
 <rect x="916" y="250" width="248" height="88" fill="#fbf7f0" stroke="#d8cfc2"/>
 <text x="928" y="284" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#1c1916">inhabited DoD</text>
 <text x="928" y="304" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#1c1916">+ replace windows</text>
-<text x="928" y="324" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#b42318">= 5-11, not 50% reno</text>
+<text x="928" y="324" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#b42318">= 5-11, no threshold</text>
 </svg>

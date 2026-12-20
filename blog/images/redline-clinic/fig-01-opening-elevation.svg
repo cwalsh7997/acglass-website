@@ -38,10 +38,10 @@
 <text x="40" y="680" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1c1916">   impact IGU that laminates outboard is not 5-11.1.</text>
 <text x="40" y="700" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1c1916">2  Show silicone bite (larger of 3/8 in or glass</text>
 <text x="40" y="720" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1c1916">   thickness) or tape bite = 2x laminated thickness.</text>
-<text x="40" y="740" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1c1916">3  If this lite sits in a vestibule or stair, 5-11.2</text>
-<text x="40" y="760" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1c1916">   still applies. Do not mark it interior-unprotected.</text>
+<text x="40" y="740" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1c1916">3  If this lite sits in an exterior vestibule or</text>
+<text x="40" y="760" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1c1916">   stairwell, 5-11.2 applies. Not interior glass.</text>
 <text x="40" y="780" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1c1916">4  Window replacement on an inhabited DoD building</text>
-<text x="40" y="800" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1c1916">   triggers 5-11 under 5-1.1.2.1. Not a 50% trigger.</text>
+<text x="40" y="800" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1c1916">   triggers 5-11 under 5-1.1.2.1. No threshold.</text>
 <text x="40" y="820" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1c1916">Do not invent an NOA ID, design pressure, U-factor,</text>
 <text x="40" y="840" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#1c1916">or SHGC on this sheet. Those stay project-specific.</text>
 </svg>
