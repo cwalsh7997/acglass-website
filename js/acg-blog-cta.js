@@ -144,8 +144,8 @@
     section.innerHTML =
       '<div class="acg-blog-cta-inner">' +
         '<div class="acg-blog-cta-kicker">' + kicker + '</div>' +
-        '<h2 id="acg-blog-cta-h" class="acg-blog-cta-title">Send us the drawings. Scope letter back in 48 hours.</h2>' +
-        '<p class="acg-blog-cta-copy">Send the elevations and the door and window schedule. Written scope back in 48 hours. ' +
+        '<h2 id="acg-blog-cta-h" class="acg-blog-cta-title">When do you need pricing?</h2>' +
+        '<p class="acg-blog-cta-copy">Send the elevations and the door and window schedule. Include your bid date and tell us if you need materials only or installation in Florida. We confirm timing after reviewing the plans. ' +
           PHONE + '. ' + LICENSE + '.</p>' +
         '<div class="acg-blog-cta-actions">' +
           '<a class="acg-blog-cta-btn" href="' + SEND + '">Send Us Plans</a>' +
