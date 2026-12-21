@@ -1,23 +1,23 @@
 {
   "/federal/": {
     "file": "federal/index.html",
-    "title": "Federal and Military Glazing for Prime Contractors | ACG",
-    "description": "Glass, framing and entrances for federal and military primes nationwide: Navy, Air Force, Army Corps, VA and GSA. We install in Florida."
+    "title": "Federal Glazing Subcontractor for Prime Contractors | ACG",
+    "description": "Request a Division 08 glazing bid for a federal or military project. ACG installs in Florida and reviews materials-only requests nationwide."
   },
   "/private/": {
     "file": "private/index.html",
-    "title": "Storefront, Curtain Wall & Impact Windows in Florida | ACG",
-    "description": "Storefronts, curtain wall, moving glass walls and impact windows for private developments. We install in Florida and supply materials nationwide."
+    "title": "Commercial Glazing in Florida for General Contractors | ACG",
+    "description": "Invite ACG to bid on storefronts, curtain wall, impact windows and moving glass walls. We install in Florida and quote materials nationwide."
   },
   "/systems/": {
     "file": "systems/index.html",
-    "title": "Curtain Wall, Storefront & Glazing Systems | ACG",
-    "description": "Curtain wall, storefront, moving glass walls, impact windows, window wall, interior glass and fire-rated glazing, with what we need to price each opening."
+    "title": "Commercial Glazing Systems and Bid Requirements | ACG",
+    "description": "See which plans, opening schedules and hardware details ACG needs to price storefronts, curtain wall, moving glass walls and fire-rated glazing."
   },
   "/materials/": {
     "file": "materials/index.html",
-    "title": "Materials-Only Glazing Quotes: Glass, Frames, Doors | ACG",
-    "description": "We quote glass, frames, windows and doors for delivery to your job or shop. We review supply requests nationwide. Download a blank opening schedule."
+    "title": "Supply-Only Commercial Glass, Frames and Doors | ACG",
+    "description": "Request a materials-only quote for commercial glass, frames, windows and doors. Send your opening schedule, quantities and delivery ZIP code."
   },
   "/projects/": {
     "file": "projects/index.html",
@@ -218,5 +218,10 @@
     "file": "projects/waxins-west-palm-beach/index.html",
     "title": "Waxin’s Lift-and-Slide Glass Door | West Palm Beach | ACG",
     "description": "A Euro-Wall lift-and-slide door opens the corner of Waxin’s at Clematis and Olive in West Palm Beach, FL, where it meets the fixed storefront."
+  },
+  "/projects/stayapt-suites-lafayette/": {
+    "file": "projects/stayapt-suites-lafayette/index.html",
+    "title": "stayAPT Suites Curtain Wall | Lafayette, LA | ACG",
+    "description": "Lafayette, LA. The curtain wall runs up the hotel’s entrance tower. Our package also covered the lobby storefront and ESWindows units on all four floors."
   }
 }
