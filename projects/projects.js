@@ -408,12 +408,12 @@ const projectRecords = [
   "slug": "el-car-wash-northlake",
   "count": 2,
   "url": "https://acglass.com/el-car-wash-northlake.html",
-  "city": "West Palm Beach, FL",
+  "city": "Palm Beach Gardens, FL",
   "market": "Retail",
   "systems": [
    "Storefront"
   ],
-  "scope": "ESWindows storefront glazing for the Northlake car wash location.",
+  "scope": "ESWindows storefront and entrance glazing on Northlake Boulevard for Hooks Construction.",
   "width": 2020,
   "height": 1058,
   "highlight": "Storefront"
@@ -518,7 +518,7 @@ const projectRecords = [
   "systems": [
    "Storefront"
   ],
-  "scope": "Matching PGT storefronts across the tenant bays of a light industrial complex.",
+  "scope": "Impact storefront and windows across repeating tenant bays for Fisher Contracting.",
   "width": 1440,
   "height": 1080,
   "highlight": "Storefront"
@@ -630,7 +630,7 @@ const projectRecords = [
    "Impact glazing",
    "Windows & doors"
   ],
-  "scope": "Impact windows and doors across the residential buildings at Estero Vista for Envirostruct.",
+  "scope": "Windows, sliding doors and storefront across three apartment buildings and a clubhouse for EnviroStruct.",
   "width": 1240,
   "height": 827,
   "highlight": "Impact windows & doors"
