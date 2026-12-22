@@ -432,7 +432,8 @@ nav a:not(.plans):after{height:1px;background:white}
 @media(max-width:365px){#collections span{display:none}.counter{font-size:.875rem}.switcher button{width:38px}}
 
 .narrowScope{display:none}
-.panorama img.insetPhoto{object-fit:contain;background:var(--ink)}
+.panorama img.insetPhoto{object-fit:contain;object-position:center;background:var(--ink)}
+.spread[data-id="klus-lighting-showroom"][data-frame="1"] .panorama img{object-position:50% 16%}
 #projects:focus{outline:0}
 @media(min-width:761px){.panorama img.insetPhoto{object-fit:scale-down}}
 @media(max-width:940px){.list .narrowScope{display:block;color:#37516a;font-size:.875rem;line-height:1.25}}

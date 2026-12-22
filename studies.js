@@ -112,8 +112,9 @@ ACG.studies=({allJobs,sequence,materials=()=>false})=>{
    const showContext=portrait&&cover!==target
    companion.hidden=!showContext
    if(showContext)companion.querySelector('img').src=image(active,cover)
+   screen.style.setProperty('--photo-ratio',incoming.naturalWidth+' / '+incoming.naturalHeight)
    photo.src=incoming.src
-   photo.classList.toggle('smallOriginal',incoming.naturalWidth<700||incoming.naturalHeight<335)
+   photo.classList.toggle('smallOriginal',incoming.naturalWidth<800||incoming.naturalHeight<335)
   }
   at=target
   auto=film&&(manual||permitted())
