@@ -177,10 +177,13 @@ ACG.studies=({allJobs,sequence,materials=()=>false})=>{
   const isPrivate=privateProjects.some(x=>x.slug===p.slug)
   pdf.hidden=!isPrivate
   if(isPrivate)pdf.href=ACG.path('private/sheets/'+p.slug+'.pdf?v=17')
-  link.href=ACG.path('projects/'+p.slug+'/')
+  link.hidden=p.casePage===null
+  if(link.hidden)link.removeAttribute('href')
+  else link.href=ACG.path(p.casePage||'projects/'+p.slug+'/')
   node('#letterPDF').hidden=p.slug!=='eau-palm-beach-resort-spa'
   const notes=node('#studyReview')
   notes.replaceChildren()
+  if(p.credit)notes.textContent='Photo courtesy of '+p.credit
 
   if(p.slug==='atlantic-fields'||p.slug==='gulfside-twelve'){
    const a=document.createElement('a')
