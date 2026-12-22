@@ -1,6 +1,6 @@
 'use strict'
 const bySlug=slug=>privateProjects.find(p=>p.slug===slug)
-const jpg=(p,n=p.cover)=>'../projects/photos/'+p.slug+'-'+n+'.webp'
+const jpg=(p,n=p.cover)=>'../projects/photos/'+p.slug+'-'+n+'.webp?v=acg26d'
 const focus={'ocean-prime':'47% 35%','atlantic-fields':'42% 53%','klus-lighting-showroom':'50% 53%','eau-palm-beach-resort-spa':'46% 53%','gulfside-twelve':'54% 50%'}
 const reel=$('.motionPicture video'),toggle=$('.play'),scene=$('.sceneTitle')
 const phone=matchMedia('(max-width:760px), (max-aspect-ratio:4/5)')
