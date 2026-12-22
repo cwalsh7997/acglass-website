@@ -2,7 +2,7 @@
 // Each film owns its play request. The page decides if it should run, independent
 // of whether the browser has granted that request or is still buffering it.
 function inlineFilm(video,button,status){
- let requested=false, file='', revision=0, pending=false, retries=0, timer, watchdog
+ let requested=false, file='', revision=0, pending=false, retries=0, timer, watchdog, pauseTimer
  let localURL='', download=null, triedDownload=false, gestureRequired=false
  video.defaultMuted=true
  video.muted=true
@@ -11,17 +11,30 @@ function inlineFilm(video,button,status){
  const ready=()=>requested&&!document.hidden&&!video.ended&&Array.from(document.querySelectorAll('dialog[open]')).every(d=>d.contains(video))
  const report=()=>status(requested&&!video.paused&&!video.ended&&!video.error)
  const cancel=()=>{
+  clearTimeout(pauseTimer)
   ++revision
   pending=false
   clearTimeout(timer)
   clearTimeout(watchdog)
   if(download){download.abort();download=null;triedDownload=false}
  }
- function stop(){
+ function stop(immediate=false){
   cancel()
   requested=false
   video.autoplay=false
-  if(!video.paused)video.pause()
+  // Pausing before WebKit reports any buffered media can block the first
+  // menu paint. Only muted background footage may finish buffering here.
+  const deadline=performance.now()+5000
+  function pause(){
+   if(video.paused||requested)return
+   if(!immediate&&video.muted&&!video.buffered.length&&!document.hidden&&
+      performance.now()<deadline&&document.querySelector('#directory[open]')){
+    pauseTimer=setTimeout(pause,200)
+    return
+   }
+   video.pause()
+  }
+  pause()
   report()
  }
  function release(){
@@ -30,7 +43,7 @@ function inlineFilm(video,button,status){
   triedDownload=false
  }
  function clear(){
-  stop()
+  stop(true)
   release()
   file=''
   if(video.hasAttribute('src')){
@@ -115,6 +128,7 @@ function inlineFilm(video,button,status){
   try{video.play()?.catch(rejected)}catch(err){rejected(err)}
  }
  function play(url){
+  clearTimeout(pauseTimer)
   if(video.error&&triedDownload&&!download)clear()
   if(!requested)retries=0
   requested=true
