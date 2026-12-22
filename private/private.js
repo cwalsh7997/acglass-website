@@ -1,7 +1,11 @@
 'use strict'
+// Follow the portfolio's Private Division selection, including its current photos and captions.
+const privateProjects=Array.from(privateSelection,slug=>projectRecords.find(p=>p.slug===slug))
+ .filter(Boolean)
+ .map(p=>p.market==='Clubs & amenities'?{...p,market:'Clubs'}:p)
 const bySlug=slug=>privateProjects.find(p=>p.slug===slug)
 const jpg=(p,n=p.cover)=>'../projects/photos/'+p.slug+'-'+n+'.webp?v=acg26d'
-const focus={'ocean-prime':'47% 35%','atlantic-fields':'42% 53%','klus-lighting-showroom':'50% 53%','eau-palm-beach-resort-spa':'46% 53%','gulfside-twelve':'54% 50%'}
+const focus={'ocean-prime':'47% 35%','atlantic-fields':'42% 53%','klus-lighting-showroom':'50% 16%','eau-palm-beach-resort-spa':'46% 53%','gulfside-twelve':'54% 50%'}
 const reel=$('.motionPicture video'),toggle=$('.play'),scene=$('.sceneTitle')
 const phone=matchMedia('(max-width:760px), (max-aspect-ratio:4/5)')
 const scenes=['atlantic-fields','klus-lighting-showroom','gulfside-twelve'].map(bySlug)
@@ -68,15 +72,29 @@ example.onclick=()=>openGallery(bySlug(example.dataset.project),exampleFrame)
 const market=$('#market'),rows=$('.projectList'),loadProjects=$('#loadProjects')
 let filtered=privateProjects,expanded=false
 for(const m of [...new Set(privateProjects.map(p=>p.market))].sort())market.add(new Option(m,m))
+function setCover(img,p){
+ const n=p.cover||1
+ // Atlantic Fields opens on the Performance Center instead of the first photograph.
+ const [w,h]=p.slug==='atlantic-fields'&&n===3?[1600,1067]:[p.width,p.height]
+ img.width=w
+ img.height=h
+ const variants=[800,1200].filter(size=>size<w)
+ if(variants.length){
+  img.sizes='100vw'
+  img.srcset=[...variants.map(size=>jpg(p,n+'-'+size)+' '+size+'w'),jpg(p,n)+' '+w+'w'].join(', ')
+ }
+ img.src=jpg(p,n)
+}
 function rowFor(p){
  const row=document.createElement('button')
  row.className='entry'
  row.setAttribute('aria-haspopup','dialog')
  row.dataset.key=p.slug
  row.style.setProperty('--point',focus[p.slug]||'center')
- row.innerHTML='<span class="image"><img loading="lazy" decoding="async" alt="" src="'+jpg(p)+'"></span><span class="under"><span class="projectInfo"><b class="entryTitle"></b><span class="location"></span></span><span class="kind"></span><span class="openPhoto" aria-hidden="true"></span></span>'
+ row.innerHTML='<span class="image"><img loading="lazy" decoding="async" alt=""></span><span class="under"><span class="projectInfo"><b class="entryTitle"></b><span class="location"></span></span><span class="kind"></span><span class="openPhoto" aria-hidden="true"></span></span>'
+ setCover(row.querySelector('img'),p)
  row.querySelector('.entryTitle').textContent=p.name
- row.querySelector('.location').textContent=p.city
+ row.querySelector('.location').textContent=p.city+' · '+p.count+(p.count===1?'\u00a0photo':'\u00a0photos')
  row.querySelector('.kind').textContent=p.highlight
  row.onclick=()=>openGallery(p,p.cover||1,filtered)
 
