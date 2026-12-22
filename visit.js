@@ -3,65 +3,60 @@ const ACG=(()=>{
  const base=new URL('./',document.currentScript.src)
  const path=name=>new URL(name,base).href
  const site=document.body.dataset.section
- const get=id=>document.getElementById(id)
  const mail='connor@acglass.com'
- const phone='(772) 486-7711'
- const picture={privacy:'assets/course.webp',qualifications:'projects/photos/eau-palm-beach-resort-spa-1.webp',materials:'projects/photos/ocean-prime-2.webp',resources:'projects/photos/atlantic-fields-3.webp',contact:'projects/photos/atlantic-fields-1.webp',private:'projects/photos/ocean-prime-2.webp',federal:'federal/florida-night.webp',projects:'projects/photos/klus-lighting-showroom-1.webp',home:'assets/course.webp',systems:'assets/systems/curtain-wide.webp',company:'projects/photos/eau-palm-beach-resort-spa-1.webp'}
- const captions={privacy:'Atlantic Fields  ·  Hobe Sound',qualifications:'Eau Palm Beach Resort & Spa  ·  Manalapan',materials:'Ocean Prime  ·  Fort Lauderdale',resources:'Atlantic Fields  ·  Performance Center',contact:'Atlantic Fields  ·  Hobe Sound',private:'Ocean Prime  ·  Fort Lauderdale',federal:'Florida at night  ·  NASA Earth Observatory',projects:'KLUS Lighting  ·  Vero Beach',home:'Atlantic Fields  ·  Hobe Sound',systems:'Atlantic Fields  ·  Performance Center',company:'Eau Palm Beach Resort & Spa  ·  Manalapan'}
- const localLinks=site==='private'?[['#projects','Private projects'],['#systems','Systems'],['#plans','Pricing']]:
-  site==='federal'?[['#registration','Qualifications'],['#projects','Bidding'],['#scope','Scope']]:[]
- const contactPath='contact/'+(['federal','private'].includes(site)?'?division='+site:'')
- const items=[['home','Home',''],['private','Private Division','private/'],['federal','Federal Division','federal/'],['projects','Portfolio','projects/'],['systems','Glazing systems','systems/'],['materials','Materials only','materials/'],['qualifications','Qualifications','qualifications/'],['resources','Estimator resources','resources/'],['company','About ACG','about/'],['contact','Contact',contactPath]]
- function dlg(id,label,html){
-  const el=document.createElement('dialog')
-  el.id=id;el.className='acgOverlay';el.setAttribute('aria-label',label)
-  el.innerHTML=html
-  document.body.append(el)
-  el.addEventListener('click',e=>{if(e.target===el||e.target.closest('[data-dismiss]'))el.close()})
-  return el
- }
- const directory=dlg('directory','Main menu',`<div class="directoryBody">
-  <div class="directoryArt"><img alt="" id="directoryImage"><span id="directoryCaption"></span></div>
-  <div class="directoryContent">
-   <div class="directoryTop"><a href="${path('')}" aria-label="ACG home"><img src="${path('assets/white.png')}" alt="ACG" width="112"></a>
-    <button type="button" class="acgDismiss" data-dismiss autofocus>Close</button></div>
-   ${localLinks.length?'<div class="directoryLocal">'+localLinks.map(([href,name])=>'<a href="'+href+'">'+name+'</a>').join('')+'</div>':''}
-   <div class="directoryEntries" role="navigation" aria-label="Explore ACG">
-    ${items.map(([key,text,href])=>'<a href="'+path(href)+'" data-art="'+key+'" '+(key===site?'aria-current="page"':'')+'>'+text+'</a>').join('')}
+ const directory=document.createElement('dialog')
+ directory.id='directory'
+ directory.className='acgOverlay'
+ directory.setAttribute('aria-label','Main menu')
+ const current=key=>key===site?' aria-current="page"':''
+ const arrow='<svg aria-hidden="true" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12H30M19 1L30 12 19 23"/></svg>'
+ directory.innerHTML=`<div class="menuFrame">
+  <div class="menuBar">
+   <img src="${path('assets/white.png')}" alt="American Commercial Glass" width="338" height="72">
+   <button type="button" data-dismiss autofocus aria-label="Close menu">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M2 2L22 22M22 2L2 22"/></svg>
+   </button>
+  </div>
+  <div role="navigation" aria-label="Main" class="menuRoutes">
+   <a class="menuDivision menuPrivate" href="${path('private/')}"${current('private')}>
+    <span>Private Division</span>${arrow}
+   </a>
+   <a class="menuDivision menuFederal" href="${path('federal/')}"${current('federal')}>
+    <span>Federal Division</span>${arrow}
+   </a>
+   <div class="menuLinks">
+    <a href="${path('')}"${current('home')}>Home</a>
+    <a href="${path('projects/')}"${current('projects')}>Portfolio</a>
+    <a href="${path('about/')}"${current('about')}>About</a>
    </div>
-   <div class="directoryBottom"><a class="acgRule" href="${path(contactPath)}">Invite ACG to bid</a><a href="tel:+17724867711">${phone}</a></div>
-  </div></div>`)
- let previous=''
- function showArt(key){
-  if(key===previous)return
-  previous=key
-  const img=new Image()
-  img.alt='';img.id='directoryImage';img.src=path(picture[key]||picture.home)
-  const reveal=()=>{
-    if(key!==previous||!img.naturalWidth)return
-    get('directoryImage').replaceWith(img)
-    get('directoryCaption').textContent=captions[key]
-  }
-  img.decode().then(reveal,()=>{if(img.complete)reveal();else img.onload=reveal})
+  </div>
+ </div>`
+ document.body.append(directory)
+ let opener
+ directory.querySelector('[data-dismiss]').onclick=()=>directory.close()
+ for(const link of directory.querySelectorAll('a')){
+  link.addEventListener('click',e=>{
+   if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)directory.close()
+  })
  }
- for(const a of directory.querySelectorAll('[data-art]')){
-  a.onclick=()=>directory.close()
-  a.onfocus=()=>showArt(a.dataset.art)
-  a.onpointerenter=e=>{if(e.pointerType==='mouse')showArt(a.dataset.art)}
- }
- for(const link of directory.querySelectorAll('.directoryLocal a'))link.onclick=()=>directory.close()
- const openers=document.querySelectorAll('[data-directory]')
- for(const trigger of openers){
+ for(const trigger of document.querySelectorAll('[data-directory]')){
   trigger.setAttribute('aria-haspopup','dialog')
   trigger.setAttribute('aria-controls','directory')
-  trigger.onclick=()=>{
-   showArt(site==='home'?'private':site)
+  trigger.onclick=event=>{
+   opener=trigger
+   directory.classList.toggle('pointerOpen',event.detail>0)
    trigger.setAttribute('aria-expanded','true')
    directory.showModal()
    directory.scrollTop=0
   }
  }
- directory.addEventListener('close',()=>openers.forEach(t=>t.setAttribute('aria-expanded','false')))
+ directory.addEventListener('keydown',()=>directory.classList.remove('pointerOpen'))
+ directory.addEventListener('close',()=>{
+  if(!opener||directory.open)return
+  opener.setAttribute('aria-expanded','false')
+  opener.focus({preventScroll:true})
+  opener=null
+ })
  // Only a public project key, a frame number and the scope selection travel
  // between pages. Anything a visitor types is kept in the current document.
  function contactURL(division='',options={}){
