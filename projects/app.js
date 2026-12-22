@@ -5,7 +5,7 @@ const $$=s=>Array.from(document.querySelectorAll(s));
 const icon=(id,cls='')=>'<svg aria-hidden="true" class="'+cls+'"><use href="#'+id+'"/></svg>';
 const html=str=>String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const norm=str=>str.normalize('NFKD').toLowerCase().replace(/[’'.\u0300-\u036f]/g,'').replace(/[-\u2013\u2014/]/g,' ').replace(/\b(curtain|window|euro)\s*wall/g,'$1wall').replace(/\bes\s+windows/g,'eswindows').replace(/\bstore\s+front/g,'storefront').replace(/\bfire\s*rated/g,'firerated').replace(/\s+/g,' ').trim();
-const img=(p,num=1)=>'photos/'+p.slug+'-'+num+'.webp';
+const img=(p,num=1)=>'photos/'+p.slug+'-'+num+'.webp?v=acg26d';
 
 const finder=$('#finder'),gallery=$('#gallery'),header=$('header');
 const params=new URLSearchParams(location.search)

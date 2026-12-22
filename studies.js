@@ -69,7 +69,7 @@ ACG.studies=({allJobs,sequence,materials=()=>false})=>{
  const homeTitle=document.title
  let deck,active,at=1,auto=false,entry,visible=true,openFrom
  let viewRequest=0,requestedFrame=1,renderedProject=null
- const image=(p,i)=>ACG.path('projects/photos/'+p.slug+'-'+i+'.webp')
+ const image=(p,i)=>ACG.path('projects/photos/'+p.slug+'-'+i+'.webp?v=acg26d')
  const cut=()=>ACG.cutURL(active.slug,narrow.matches)
  const sync=()=>{
   if(!dlg.open||!active||!auto||at!==0||!visible||document.hidden||document.querySelector('dialog.acgOverlay[open]'))player.stop()
