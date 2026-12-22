@@ -126,7 +126,7 @@ function wideCard(p,i){
   '<span class="counter" aria-live="polite"><b>'+frame+'</b> <span>/</span> '+p.count+'</span>'+
   '<button data-step="1" aria-label="Next photo of '+n+'">'+icon('chev')+'</button></div>':'';
   return '<article class="spread" data-id="'+p.slug+'" data-frame="'+frame+'" style="--ratio:'+p.width+' / '+p.height+';--focus:'+(p.focus||50)+'%">'+
-    '<button class="panorama" aria-label="Open '+label+'"><img src="'+img(p,frame)+'" alt="'+html(photoAlt(p,frame))+'" width="'+p.width+'" height="'+p.height+'" draggable="false" '+(i===0?'fetchpriority="high"':i>1?'loading="lazy" decoding="async"':'decoding="async"')+'></button>'+
+    '<button class="panorama" aria-label="Open '+label+'"><img class="'+(p.width<800?'insetPhoto':'')+'" src="'+img(p,frame)+'" alt="'+html(photoAlt(p,frame))+'" width="'+p.width+'" height="'+p.height+'" draggable="false" '+(i===0?'fetchpriority="high"':i>1?'loading="lazy" decoding="async"':'decoding="async"')+'></button>'+
     '<div class="legend"><div class="creditLine"><h2><button class="projectTitle">'+n+'</button></h2><div class="place"><span class="work">'+html(headline(p,frame))+'</span><span>'+c+'</span>'+meta+'</div></div>'+
     switcher+'<button class="viewProject" aria-label="View '+n+' project details"><span>View project</span>'+icon('plus')+'</button></div></article>';
 }
@@ -180,7 +180,7 @@ function turnPhoto(card,direction){
     card.dataset.frame=next
     card.querySelector('.counter b').textContent=next
     if(next!==1)other.style.objectPosition='center'
-    other.classList.toggle('insetPhoto',other.naturalWidth<700||other.naturalHeight<335)
+    other.classList.toggle('insetPhoto',other.naturalWidth<800||other.naturalHeight<335||other.naturalHeight>=other.naturalWidth)
     const old=area.lastElementChild;
     card.querySelector('.work').textContent=headline(p,next);
     if(!old||reduced.matches){area.replaceChildren(other);return}

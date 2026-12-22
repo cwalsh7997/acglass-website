@@ -9,7 +9,7 @@ dialog#study{position:fixed;inset:0;margin:0;padding:0;border:none;width:100%;ma
 .studyMedia{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0;background:#071522;color:white}
 .studyScreen{position:relative;overflow:hidden;isolation:isolate;touch-action:pan-y pinch-zoom}
 .studyScreen img,.studyScreen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#study.maximized .studyScreen img{object-fit:contain}
+#study .studyScreen #studyPhoto{object-fit:contain}
 .studyScreen button{display:grid;place-items:center;position:absolute;right:20px;top:20px;width:46px;height:46px;background:#031426a8;backdrop-filter:blur(9px);border-radius:50%;color:white;border:1px solid #ffffff80}
 .studyScreen button:hover{background:#041629}
 #studyPlay{top:auto;bottom:20px}
@@ -66,7 +66,14 @@ dialog#study{position:fixed;inset:0;margin:0;padding:0;border:none;width:100%;ma
 #study .studyBar { justify-content: flex-start; }
 #study .studyMedia { display: block; }
 #study .studyScreen { height: clamp(290px, calc(72svh - var(--bar)), 76vw); background: #071522; }
-#study .studyScreen.portraitFrame #studyPhoto { object-fit: contain; }
+/* Keep each elevation intact. Let the caption and controls fit below the photograph. */
+#study:not(.maximized) .studyScreen:has(#studyPhoto:not([hidden])) {
+  width: 100%; height: auto; aspect-ratio: var(--photo-ratio);
+  max-height: max(160px, calc(100svh - var(--bar) - 62px - env(safe-area-inset-top)));
+}
+#study:not(.maximized) .studyScreen:has(#studyPhoto.smallOriginal:not([hidden])) {
+  max-height: min(52svh, 620px);
+}
 #study .studyMediaBar {
   display: flex; gap: 8px 28px; justify-content: space-between; align-items: center;
   min-height: 54px; padding-inline: var(--room); background: #071522; color: #fff;
@@ -110,24 +117,24 @@ dialog#study{position:fixed;inset:0;margin:0;padding:0;border:none;width:100%;ma
 
 #study .projectCompanion { display:none; }
 @media (min-width:761px) {
+  #study:not(.maximized) .studyScreen.portraitFrame:has(.projectCompanion:not([hidden])):has(#studyPhoto:not([hidden])) {
+    aspect-ratio: 16 / 9;
+  }
   #study:not(.maximized) .studyScreen.portraitFrame:has(.projectCompanion:not([hidden])) #studyPhoto {
-    width:44%; object-fit:cover; object-position:center 48%; left:auto; right:0;
+    width:44%; left:auto; right:0;
   }
   #study:not(.maximized) .projectCompanion:not([hidden]) {
     display:block; position:absolute; inset:0 44% 0 0; overflow:hidden; border-right:2px solid #071522;
   }
   #study .projectCompanion img { object-fit:cover; }
+  #study .projectCompanion img[src*="/klus-lighting-showroom-1.webp"] { object-position: 50% 20%; }
   #study .projectCompanion span {
     position:absolute; inset:auto 0 0; padding:32px var(--room) 16px;
     font-size:.94rem; background:linear-gradient(transparent,rgba(3,13,25,.75)); color:white;
   }
 }
-@media (max-width:760px) {
-  #study:not(.maximized) .studyScreen.portraitFrame:has(#studyPhoto:not([hidden])) { height:min(128vw,73svh); }
-  #study:not(.maximized) .studyScreen.portraitFrame #studyPhoto { object-fit:cover; }
-}
 
-#study #studyPhoto.smallOriginal{object-fit:scale-down;background:#051729}
+#study .studyScreen #studyPhoto.smallOriginal{object-fit:scale-down;background:#051729}
 #study #copyStudy:disabled{opacity:.55}
 
 #study #studyGC{margin:3px 0 0;color:#365269;font-size:clamp(.94rem,1.05vw,1.25rem);line-height:1.4}
