@@ -236,6 +236,7 @@ body:has(nav.open){overflow:hidden}
 .people{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:6.2vw;background:#f6f6f3;color:#0a213d;padding:clamp(80px,10vw,184px) var(--pad)}
 .leadership h2{font-size:clamp(3.25rem,5.47vw,8.8rem);margin:30px 0;white-space:nowrap}
 .leadership p+p{margin-top:15px}
+.leadership p a{text-decoration:underline;text-underline-offset:.22em}
 .leadership .actions{margin-top:26px;gap:4px 24px}
 .leadership .action{font-size:clamp(.95rem,1.07vw,1.3rem)}
 .duo{display:flex;gap:16px;align-items:flex-start}
