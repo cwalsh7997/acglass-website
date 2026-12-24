@@ -82,14 +82,14 @@ body[data-section=private] .head,body[data-section=federal] .head{position:stick
 #directory .menuDivision span{position:relative}
 #directory .menuDivision svg{width:1.06em;height:.8em;flex:none;margin-bottom:.12em;stroke-width:1.65}
 #directory .menuLinks{
- display:flex;align-items:center;justify-content:space-between;
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
  padding:0 var(--right) env(safe-area-inset-bottom) var(--left);
  min-height:calc(clamp(68px,11svh,108px) + env(safe-area-inset-bottom))
 }
 #directory .menuLinks a{
  position:relative;display:flex;align-items:center;justify-content:center;
- min-height:48px;min-width:48px;font-size:clamp(1rem,4.5vw,1.35rem);
- letter-spacing:-.028em;font-weight:510
+ min-height:48px;min-width:44px;font-size:clamp(.92rem,3.7vw,1.28rem);
+ letter-spacing:-.028em;font-weight:510;white-space:nowrap
 }
 #directory .menuLinks a:focus-visible{outline-offset:4px}
 #directory .menuDivision[aria-current] span:before,#directory .menuLinks a:after{
@@ -106,8 +106,12 @@ body[data-section=private] .head,body[data-section=federal] .head{position:stick
  #directory .menuFederal{border-top:0;border-left:1px solid #ffffff38}
  #directory .menuPrivate{padding-right:var(--gutter)}
  #directory .menuFederal{padding-left:var(--gutter)}
- #directory .menuLinks{grid-column:1/-1;justify-content:center;gap:8vw}
+ #directory .menuLinks{grid-column:1/-1;justify-content:center;gap:clamp(28px,5.4vw,88px)}
  #directory .menuLinks a{font-size:clamp(1rem,1.5vw,1.6rem)}
+}
+@media(max-width:380px){
+ #directory .menuLinks{gap:4px}
+ #directory .menuLinks a{font-size:.9rem;min-width:40px}
 }
 @media(max-height:440px){
  #directory .menuBar{min-height:calc(48px + env(safe-area-inset-top))}

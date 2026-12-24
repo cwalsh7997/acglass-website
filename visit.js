@@ -28,6 +28,7 @@ const ACG=(()=>{
     <a href="${path('')}"${current('home')}>Home</a>
     <a href="${path('projects/')}"${current('projects')}>Portfolio</a>
     <a href="${path('about/')}"${current('about')}>About</a>
+    <a href="https://shop.acglass.com/">Shop glass</a>
    </div>
   </div>
  </div>`
