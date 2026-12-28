@@ -92,7 +92,8 @@ class StayaptLafayetteLocationTests(unittest.TestCase):
         # 2026-11-16: -5 soft-merged thin pages (686 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
         # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
-        self.assertEqual(len(set(locs)), 689)
+        # 2026-12-28: +3 shop buying guides (table top measure, tempered thickness, Adams Rite 4510).
+        self.assertEqual(len(set(locs)), 692)
         self.assertIn(
             "https://acglass.com/blog/stayapt-suites-lafayette-glazing.html",
             locs,
