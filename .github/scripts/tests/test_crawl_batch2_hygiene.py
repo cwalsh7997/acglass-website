@@ -493,7 +493,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
         # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
-        self.assertEqual(len(locs), 689)
+        # 2026-12-28: +3 shop buying guides (table top measure, tempered thickness, Adams Rite 4510).
+        self.assertEqual(len(locs), 692)
         for rel, (dest, title) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -574,7 +575,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
         # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
-        self.assertEqual(len(locs), 689)
+        # 2026-12-28: +3 shop buying guides (table top measure, tempered thickness, Adams Rite 4510).
+        self.assertEqual(len(locs), 692)
         for rel, (dest, title) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -1054,7 +1056,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
         # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
-        self.assertEqual(len(locs), 689)
+        # 2026-12-28: +3 shop buying guides (table top measure, tempered thickness, Adams Rite 4510).
+        self.assertEqual(len(locs), 692)
         for rel, (dest, title) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -1178,7 +1181,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
         # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
-        self.assertEqual(len(locs), 689)
+        # 2026-12-28: +3 shop buying guides (table top measure, tempered thickness, Adams Rite 4510).
+        self.assertEqual(len(locs), 692)
         for rel, (dest, title, h1) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -1473,7 +1477,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
         # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
-        self.assertEqual(len(locs), 689)
+        # 2026-12-28: +3 shop buying guides (table top measure, tempered thickness, Adams Rite 4510).
+        self.assertEqual(len(locs), 692)
         for rel, (dest, href, title, h1) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -1621,7 +1626,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
         # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
-        self.assertEqual(len(locs), 689)
+        # 2026-12-28: +3 shop buying guides (table top measure, tempered thickness, Adams Rite 4510).
+        self.assertEqual(len(locs), 692)
         child_locs = sitemap_locs()
         for rel, (title, h1) in pages.items():
             html = read(rel)
@@ -1717,7 +1723,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
         # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
-        self.assertEqual(len(locs), 689)
+        # 2026-12-28: +3 shop buying guides (table top measure, tempered thickness, Adams Rite 4510).
+        self.assertEqual(len(locs), 692)
         html = read(rel)
         found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
         self.assertIsNotNone(found, rel)
@@ -1899,7 +1906,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
         # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
-        self.assertEqual(len(set(re.findall(r"<loc>(.*?)</loc>", read("sitemap.xml")))), 689)
+        # 2026-12-28: +3 shop buying guides (table top measure, tempered thickness, Adams Rite 4510).
+        self.assertEqual(len(set(re.findall(r"<loc>(.*?)</loc>", read("sitemap.xml")))), 692)
         for rel in pages:
             html = read(rel)
             title = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -1992,7 +2000,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
         # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
-        self.assertEqual(len(locs), 689)
+        # 2026-12-28: +3 shop buying guides (table top measure, tempered thickness, Adams Rite 4510).
+        self.assertEqual(len(locs), 692)
         for rel, (dest, title) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
@@ -2090,7 +2099,8 @@ class CityCanonicalTests(unittest.TestCase):
         # 2026-10-29: +1 ENR Top 600 news post (685 before).
         # 2026-11-29: trust audit (Connor's answers, ~/acg/seo-audit-2026-11-29/AUDIT.md): 681 to 645 (36 removed pages left the sitemap).
         # 2026-12-14: carried onto the rebuilt site, where main lists 725: 725 minus the same 36 removed pages is 689.
-        self.assertEqual(len(locs), 689)
+        # 2026-12-28: +3 shop buying guides (table top measure, tempered thickness, Adams Rite 4510).
+        self.assertEqual(len(locs), 692)
         for rel, (dest, title) in pages.items():
             html = read(rel)
             found = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
